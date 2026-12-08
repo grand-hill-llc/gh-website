@@ -1,5 +1,5 @@
 {
-  "_help": "Business card landing pages (/card/<slug>) and vCards (/card/<slug>.vcf). Add a person to 'people', then run: python3 tools/gen.py . and python3 tools/make-qr.py <slug>. 'main_line' is the company main number for every card: leave it empty to hide it, set it (e.g. \"(407) 555-0100\") to show 'Main office' on the pages and add it to the vCards. 'photo' is optional: a path under /assets/img/team/ (square, 320x320 WebP); leave it null to show no photo.",
+  "_help": "Business card landing pages (/card/<slug>) and vCards (/card/<slug>.vcf). Add a person to 'people', then run: python3 tools/gen.py . and python3 tools/make-qr.py <slug>. 'main_line' is the company main number for every card: leave it empty to hide it, set it (e.g. \"(407) 555-0100\") to show 'Main office' on the pages and add it to the vCards. 'photo' is optional: a square JPEG under /assets/img/team/ (300x300, under 40 KB), e.g. \"/assets/img/team/adrian.jpg\". It shows beside the name and is saved in the vCard. Leave it null for no photo.",
   "main_line": "",
   "people": [
     {

@@ -22,7 +22,10 @@
 .gh-card-logo{display:inline-block}
 .gh-card-logo img{width:151px;height:32px}
 .gh-card-id{padding:40px 0 32px}
-.gh-card-photo{width:96px;height:96px;object-fit:cover;margin:0 0 24px}
+.gh-card-id.has-photo{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.gh-card-photo{width:72px;height:72px;object-fit:cover;background:var(--surface-alt)}
+.has-photo .gh-card-name{font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.has-photo .gh-label{margin-top:8px}
 .gh-card-name{font-size:40px;line-height:1.08;letter-spacing:-.025em}
 .gh-card-id .gh-label{margin-top:12px}
 .gh-card-save{width:100%;height:56px;font-size:14px}
@@ -58,8 +61,8 @@
 <main class="gh-card">
   <a class="gh-card-logo" href="/?utm_source=business-card&amp;utm_medium=qr&amp;utm_campaign=julio"><img src="/assets/logo/grand-hill-logo-primary.svg" alt="Grand Hill, home page" width="151" height="32"></a>
   <section class="gh-card-id" aria-labelledby="card-name">
-    <h1 class="gh-h1 gh-card-name" id="card-name">Julio Canelo</h1>
-    <p class="gh-label">Sales &amp; Marketing Manager</p>
+    <div><h1 class="gh-h1 gh-card-name" id="card-name">Julio Canelo</h1>
+    <p class="gh-label">Sales &amp; Marketing Manager</p></div>
   </section>
   <section aria-label="Contact Julio">
     <a class="gh-btn gh-btn-primary gh-card-save" id="save" href="/card/julio.vcf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Save contact</a>

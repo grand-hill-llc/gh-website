@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static pages for the Grand Hill site. Usage: gen.py <site_dir>"""
-import re, os, sys, html, json, datetime
+import re, os, sys, html, json, datetime, base64
 
 ROOT = sys.argv[1]
 SITE = "https://grandhillcorp.com"
@@ -854,6 +854,34 @@ def _utm(path, slug):
 def _vesc(s):
     return s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
 
+PHOTO_MAX_KB = 40   # keeps the .vcf small enough to open quickly on mobile data
+
+def card_photo_file(p):
+    """Optional photo: a square JPEG under /assets/img/team/. Used on the page and inside the vCard."""
+    rel = p.get("photo")
+    if not rel:
+        return None
+    f = os.path.join(ROOT, rel.lstrip("/"))
+    if not rel.startswith("/assets/img/team/") or not rel.lower().endswith((".jpg", ".jpeg")):
+        sys.exit(f"cards.json: photo for {p['slug']} must be a .jpg under /assets/img/team/ (got {rel})")
+    if not os.path.exists(f):
+        sys.exit(f"cards.json: photo for {p['slug']} not found: {rel}")
+    with open(f, "rb") as fh:
+        data = fh.read()
+    if data[:3] != b"\xff\xd8\xff":
+        sys.exit(f"cards.json: photo for {p['slug']} is not a JPEG file: {rel}")
+    if len(data) > PHOTO_MAX_KB * 1024:
+        sys.exit(f"cards.json: photo for {p['slug']} is {len(data) // 1024} KB; keep it under {PHOTO_MAX_KB} KB (300x300, quality 80)")
+    return data
+
+def _vfold(line):
+    """vCard lines longer than 75 characters continue on the next line after a single space."""
+    out = [line[:75]]
+    line = line[75:]
+    while line:
+        out.append(" " + line[:74]); line = line[74:]
+    return "\r\n".join(out)
+
 def vcard(p, main_line):
     lines = ["BEGIN:VCARD", "VERSION:3.0",
              f"N:{_vesc(p['family'])};{_vesc(p['given'])};;;",
@@ -863,7 +891,11 @@ def vcard(p, main_line):
              f"TEL;TYPE=CELL:+{_digits(p['mobile'])}"]
     if main_line:
         lines.append(f"TEL;TYPE=WORK,VOICE:+{_digits(main_line)}")
-    lines += [f"EMAIL;TYPE=INTERNET,WORK:{p['email']}", f"URL:{SITE}", "END:VCARD"]
+    lines += [f"EMAIL;TYPE=INTERNET,WORK:{p['email']}", f"URL:{SITE}"]
+    photo = card_photo_file(p)
+    if photo:
+        lines.append(_vfold("PHOTO;ENCODING=b;TYPE=JPEG:" + base64.b64encode(photo).decode("ascii")))
+    lines.append("END:VCARD")
     return "\r\n".join(lines) + "\r\n"
 
 CARD_ICO = {
@@ -880,7 +912,10 @@ CARD_CSS = """
 .gh-card-logo{display:inline-block}
 .gh-card-logo img{width:151px;height:32px}
 .gh-card-id{padding:40px 0 32px}
-.gh-card-photo{width:96px;height:96px;object-fit:cover;margin:0 0 24px}
+.gh-card-id.has-photo{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.gh-card-photo{width:72px;height:72px;object-fit:cover;background:var(--surface-alt)}
+.has-photo .gh-card-name{font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.has-photo .gh-label{margin-top:8px}
 .gh-card-name{font-size:40px;line-height:1.08;letter-spacing:-.025em}
 .gh-card-id .gh-label{margin-top:12px}
 .gh-card-save{width:100%;height:56px;font-size:14px}
@@ -925,11 +960,9 @@ def card_page(p, main_line):
     slug, name = p["slug"], p["given"] + " " + p["family"]
     path = f"/card/{slug}"
     e = lambda s: html.escape(s, quote=True)
-    photo = ""
-    if p.get("photo"):
-        if not os.path.exists(os.path.join(ROOT, p["photo"].lstrip("/"))):
-            sys.exit(f"cards.json: photo for {slug} not found: {p['photo']}")
-        photo = f'<img class="gh-card-photo" src="{e(p["photo"])}" alt="{e(name)}" width="96" height="96">'
+    # alt is empty on purpose: the name is right next to the photo
+    photo = (f'<img class="gh-card-photo" src="{e(p["photo"])}" alt="" width="72" height="72" fetchpriority="high">'
+             if card_photo_file(p) else "")
     first = e(p["given"])
     quick = (f'<li><a href="tel:+{_digits(p["mobile"])}">{card_ico("call")}Call<span class="gh-vh"> {first}</span></a></li>'
              f'<li><a href="mailto:{e(p["email"])}">{card_ico("email")}Email<span class="gh-vh"> {first}</span></a></li>')
@@ -960,9 +993,9 @@ def card_page(p, main_line):
 <body class="gh">
 <main class="gh-card">
   <a class="gh-card-logo" href="{_utm("/", slug)}"><img src="/assets/logo/grand-hill-logo-primary.svg" alt="Grand Hill, home page" width="151" height="32"></a>
-  <section class="gh-card-id" aria-labelledby="card-name">
-    {photo}<h1 class="gh-h1 gh-card-name" id="card-name">{e(name)}</h1>
-    <p class="gh-label">{e(p["title"])}</p>
+  <section class="gh-card-id{' has-photo' if photo else ''}" aria-labelledby="card-name">
+    {photo}<div><h1 class="gh-h1 gh-card-name" id="card-name">{e(name)}</h1>
+    <p class="gh-label">{e(p["title"])}</p></div>
   </section>
   <section aria-label="Contact {first}">
     <a class="gh-btn gh-btn-primary gh-card-save" id="save" href="/card/{slug}.vcf">{card_ico("save")}Save contact</a>

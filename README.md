@@ -80,5 +80,5 @@ Each business card QR code opens `/card/<slug>` (for example `/card/adrian`), a 
 
 - People and the shared main line live in `tools/cards.json`. Add a person there, then run `python3 tools/gen.py .`
 - `main_line` stays empty until the office number is assigned; set it and both pages and vCards show it.
-- `photo` is optional (square WebP under `assets/img/team/`); with no photo the page shows none.
+- `photo` is optional: a square JPEG in `assets/img/team/` (300x300, under 40 KB, head and shoulders on a plain light background). It shows beside the name and is saved in the contact card. With no photo the page shows none.
 - QR codes: `python3 tools/make-qr.py <slug>` writes `assets/qr/<slug>.svg` (needs `pip install segno`). Scan the printed proof before ordering cards.
