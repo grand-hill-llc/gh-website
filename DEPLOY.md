@@ -22,7 +22,7 @@ git push origin main
 (The sandbox cannot push; run it from your own Terminal.)
 
 ## 3. Netlify (first deploy)
-1. Netlify, Add new site, Import from GitHub, repo `grandhill/gh-website`.
+1. Netlify, Add new site, Import from GitHub, repo `grand-hill-llc/gh-website`.
 2. Build command: leave empty. Publish directory: `.` (already in `netlify.toml`).
 3. Deploy. Check the `*.netlify.app` URL against the review list above.
 4. Site configuration, Forms: confirm the `quote` form is detected; add a form notification email (info@grandhillcorp.com). Send one test submission and confirm the thank-you page and the email.
