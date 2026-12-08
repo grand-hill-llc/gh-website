@@ -1005,7 +1005,7 @@ def card_page(p, main_line):
   </section>
   <section class="gh-card-sub" aria-labelledby="sub-h">
     <h2 class="gh-h3" id="sub-h">Stay in touch</h2>
-    <p>Project updates and availability, a few times a year.</p>
+    <p>Project updates and news from Grand Hill. Unsubscribe anytime.</p>
     <form id="sub-form" class="gh-form" name="card-subscribe" method="POST" action="{path}#subscribed" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="card-subscribe">
       <input type="hidden" name="source" value="{slug}">
@@ -1019,7 +1019,7 @@ def card_page(p, main_line):
       <button class="gh-btn gh-btn-secondary" type="submit">Sign up</button>
       <p class="gh-card-err" id="sub-err" role="alert" hidden>That did not go through. Please try again.</p>
     </form>
-    <div id="subscribed" class="gh-form-success gh-card-done" role="status" tabindex="-1">{CHECK}<div><strong>You are on the list.</strong><p>Thank you. Expect a few emails a year.</p></div></div>
+    <div id="subscribed" class="gh-form-success gh-card-done" role="status" tabindex="-1">{CHECK}<div><strong>You are on the list.</strong><p>Thank you. We'll be in touch.</p></div></div>
   </section>
   <footer class="gh-card-foot"><a href="{_utm("/", slug)}">grandhillcorp.com</a><span>Serving Florida</span><span>Grand Hill, LLC</span></footer>
 </main>
