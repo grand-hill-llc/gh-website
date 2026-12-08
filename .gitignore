@@ -3,3 +3,4 @@ node_modules/
 .netlify/
 start-preview.command
 __pycache__/
+.claude/
