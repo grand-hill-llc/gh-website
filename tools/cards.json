@@ -1,0 +1,26 @@
+{
+  "_help": "Business card landing pages (/card/<slug>) and vCards (/card/<slug>.vcf). Add a person to 'people', then run: python3 tools/gen.py . and python3 tools/make-qr.py <slug>. 'main_line' is the company main number for every card: leave it empty to hide it, set it (e.g. \"(407) 555-0100\") to show 'Main office' on the pages and add it to the vCards. 'photo' is optional: a path under /assets/img/team/ (square, 320x320 WebP); leave it null to show no photo.",
+  "main_line": "",
+  "people": [
+    {
+      "slug": "adrian",
+      "given": "Adrian",
+      "family": "Gerig",
+      "title": "Business Manager",
+      "mobile": "(407) 342-4408",
+      "email": "agerig@grandhillcorp.com",
+      "whatsapp": true,
+      "photo": null
+    },
+    {
+      "slug": "julio",
+      "given": "Julio",
+      "family": "Canelo",
+      "title": "Sales & Marketing Manager",
+      "mobile": "(561) 843-5054",
+      "email": "jcanelo@grandhillcorp.com",
+      "whatsapp": true,
+      "photo": null
+    }
+  ]
+}

@@ -35,3 +35,5 @@ git push origin main
 - [ ] Google Business Profile: set the website to https://grandhillcorp.com
 - [ ] Share preview: check the Open Graph card in a link debugger
 - [ ] Confirm the "Team login" link opens the backoffice login
+- [ ] Business cards: open `/card/adrian` and `/card/julio` on iPhone (Safari) and Android (Chrome); Save contact offers to add the contact; `/card` lands on Contact
+- [ ] Netlify Forms: confirm the `card-subscribe` form is detected and add a notification email

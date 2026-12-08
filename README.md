@@ -73,3 +73,12 @@ Do not edit the generated `.html` files by hand: the next run overwrites them. S
 - `SHOW_PROOF`: set to `True` once there is a real featured project and a real, authorized testimonial for the home page.
 
 After changing a switch, run `python3 tools/gen.py .`
+
+## Business card pages
+
+Each business card QR code opens `/card/<slug>` (for example `/card/adrian`), a noindex page with Save contact (`/card/<slug>.vcf`), Call, Email, WhatsApp, a quote link and an optional "Stay in touch" signup (Netlify form `card-subscribe`). `/card` on its own redirects to `/contact/` (`_redirects`).
+
+- People and the shared main line live in `tools/cards.json`. Add a person there, then run `python3 tools/gen.py .`
+- `main_line` stays empty until the office number is assigned; set it and both pages and vCards show it.
+- `photo` is optional (square WebP under `assets/img/team/`); with no photo the page shows none.
+- QR codes: `python3 tools/make-qr.py <slug>` writes `assets/qr/<slug>.svg` (needs `pip install segno`). Scan the printed proof before ordering cards.

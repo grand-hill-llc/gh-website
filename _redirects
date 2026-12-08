@@ -1,0 +1,2 @@
+# Netlify redirects. Generic business card QR codes land on the contact page.
+/card    /contact/    302

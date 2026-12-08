@@ -798,6 +798,7 @@ privacy = f'''<main id="main">
 
 <h2 class="gh-h3">What we collect</h2>
 <p><strong>Information you send us.</strong> When you request a quote, we receive your name, email address, project city, the service you are asking about, your project details, and your phone number if you choose to give it. We use it to respond to your request, prepare an estimate and manage the project if you hire us.</p>
+<p><strong>Mailing list.</strong> If you sign up on one of our business card pages, we receive your name, email address, company if you give it, and which page you signed up from. We use it only to send occasional emails about our projects and availability, and only if you checked the consent box. Every email lets you unsubscribe, and you can also ask us to remove you by emailing <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <p><strong>Information collected automatically.</strong> We use Google Analytics to understand how the site is used. It records things like the pages you visit, approximate location (city level), device and browser type, and how you arrived at the site. It uses cookies or similar technologies to do this. We do not use it to identify you personally.</p>
 <p><strong>Technical logs.</strong> Our hosting provider keeps standard server logs, such as IP address and request time, for security and reliability.</p>
 
@@ -837,6 +838,170 @@ privacy = f'''<main id="main">
 </div></div></section>
 </main>'''
 page("/privacy/", "Privacy Policy | Grand Hill", "How Grand Hill, LLC collects, uses and protects the information you share through this website.", privacy)
+
+# ---------------------------------------------------------------- BUSINESS CARDS (/card/<slug>, noindex, not in sitemap)
+# People and the shared main line live in tools/cards.json. QR codes: tools/make-qr.py.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cards.json")) as f:
+    CARDS = json.load(f)
+
+def _digits(phone):
+    d = re.sub(r"\D", "", phone)
+    return d if len(d) == 11 else "1" + d          # US numbers: country code 1
+
+def _utm(path, slug):
+    return f"{path}?utm_source=business-card&amp;utm_medium=qr&amp;utm_campaign={slug}"
+
+def _vesc(s):
+    return s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+
+def vcard(p, main_line):
+    lines = ["BEGIN:VCARD", "VERSION:3.0",
+             f"N:{_vesc(p['family'])};{_vesc(p['given'])};;;",
+             f"FN:{_vesc(p['given'] + ' ' + p['family'])}",
+             "ORG:Grand Hill\\, LLC",
+             f"TITLE:{_vesc(p['title'])}",
+             f"TEL;TYPE=CELL:+{_digits(p['mobile'])}"]
+    if main_line:
+        lines.append(f"TEL;TYPE=WORK,VOICE:+{_digits(main_line)}")
+    lines += [f"EMAIL;TYPE=INTERNET,WORK:{p['email']}", f"URL:{SITE}", "END:VCARD"]
+    return "\r\n".join(lines) + "\r\n"
+
+CARD_ICO = {
+ "save": '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+ "call": '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/>',
+ "email": '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+ "whatsapp": '<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/><path d="M9.2 8.6c.3-.4.8-.4 1 0l.7 1.5-.6.8a5 5 0 002.8 2.8l.8-.6 1.5.7c.4.2.4.7 0 1-1.6 1.6-6.9-3.6-6.2-6.2z"/>',
+}
+def card_ico(name):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{CARD_ICO[name]}</svg>'
+
+CARD_CSS = """
+.gh-card{max-width:480px;margin:0 auto;padding:24px 20px 0}
+.gh-card-logo{display:inline-block}
+.gh-card-logo img{width:151px;height:32px}
+.gh-card-id{padding:40px 0 32px}
+.gh-card-photo{width:96px;height:96px;object-fit:cover;margin:0 0 24px}
+.gh-card-name{font-size:40px;line-height:1.08;letter-spacing:-.025em}
+.gh-card-id .gh-label{margin-top:12px}
+.gh-card-save{width:100%;height:56px;font-size:14px}
+.gh-card-save svg{width:20px;height:20px}
+.gh-card-quick{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+.gh-card-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:72px;padding:0 4px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background-color .15s ease,color .15s ease}
+.gh-card-quick a:hover{background:var(--ink);color:var(--surface)}
+.gh-card-quick svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.gh-card-main{margin:16px 0 0;font-size:15px;color:var(--ink-muted)}
+.gh-card-main a{color:var(--ink);text-underline-offset:3px}
+.gh-card-quote{margin:32px 0 0}
+.gh-card-sub{margin:48px -20px 0;padding:40px 20px;background:var(--surface-alt)}
+.gh-card-sub .gh-h3{margin:0 0 8px}
+.gh-card-sub > p{margin:0 0 24px;color:var(--ink-muted)}
+.gh-card-sub .gh-form{grid-template-columns:1fr;gap:20px}
+.gh-card-sub .gh-input{width:100%}
+.gh-consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}
+.gh-consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--charcoal)}
+.gh-consent-note{margin:0;font-size:14px;color:var(--ink-muted)}
+.gh-consent-note a{color:var(--ink);text-underline-offset:3px}
+.gh-card-sub .gh-btn{width:100%}
+.gh-card-sub form[hidden]{display:none}
+.gh-card-done{display:none}
+.gh-card-done:focus{outline:none}
+.gh-card-done:target,.gh-card-done.is-on{display:flex}
+.gh-card-err{margin:0;color:var(--danger);font-size:14px}
+.gh-card-foot{padding:32px 0 40px;font-size:14px;color:var(--ink-muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.gh-card-foot a{color:var(--ink);text-underline-offset:3px}
+.gh-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gh-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+"""
+
+CARD_JS = """(function(){var f=document.getElementById('sub-form');if(!f)return;var d=document.getElementById('subscribed'),e=document.getElementById('sub-err');
+f.elements.page.value=location.pathname;
+f.addEventListener('submit',function(ev){if(!window.fetch)return;ev.preventDefault();e.hidden=true;var b=f.querySelector('button');b.disabled=true;
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+.then(function(r){if(!r.ok)throw 0;f.hidden=true;d.classList.add('is-on');d.focus();if(window.dataLayer)dataLayer.push({event:'card_subscribe',card:f.elements.source.value});})
+.catch(function(){e.hidden=false;b.disabled=false;});});
+var s=document.getElementById('save');if(s)s.addEventListener('click',function(){if(window.dataLayer)dataLayer.push({event:'card_save_contact',card:f.elements.source.value});});})();"""
+
+def card_page(p, main_line):
+    slug, name = p["slug"], p["given"] + " " + p["family"]
+    path = f"/card/{slug}"
+    e = lambda s: html.escape(s, quote=True)
+    photo = ""
+    if p.get("photo"):
+        if not os.path.exists(os.path.join(ROOT, p["photo"].lstrip("/"))):
+            sys.exit(f"cards.json: photo for {slug} not found: {p['photo']}")
+        photo = f'<img class="gh-card-photo" src="{e(p["photo"])}" alt="{e(name)}" width="96" height="96">'
+    first = e(p["given"])
+    quick = (f'<li><a href="tel:+{_digits(p["mobile"])}">{card_ico("call")}Call<span class="gh-vh"> {first}</span></a></li>'
+             f'<li><a href="mailto:{e(p["email"])}">{card_ico("email")}Email<span class="gh-vh"> {first}</span></a></li>')
+    if p.get("whatsapp"):
+        quick += f'<li><a href="https://wa.me/{_digits(p["mobile"])}">{card_ico("whatsapp")}WhatsApp<span class="gh-vh"> {first}</span></a></li>'
+    main = (f'<p class="gh-card-main">Main office: <a href="tel:+{_digits(main_line)}">{e(main_line)}</a></p>') if main_line else ""
+    title = f"{name}, {p['title']} | Grand Hill"
+    doc = f'''<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+{gtag_snippet(path)}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(f"Save the contact details of {name}, {p['title']} at Grand Hill, LLC. Painting, finishes and flooring across Florida.")}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#262B33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=Inter:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<style>{CARD_CSS.strip()}</style>
+</head>
+<body class="gh">
+<main class="gh-card">
+  <a class="gh-card-logo" href="{_utm("/", slug)}"><img src="/assets/logo/grand-hill-logo-primary.svg" alt="Grand Hill, home page" width="151" height="32"></a>
+  <section class="gh-card-id" aria-labelledby="card-name">
+    {photo}<h1 class="gh-h1 gh-card-name" id="card-name">{e(name)}</h1>
+    <p class="gh-label">{e(p["title"])}</p>
+  </section>
+  <section aria-label="Contact {first}">
+    <a class="gh-btn gh-btn-primary gh-card-save" id="save" href="/card/{slug}.vcf">{card_ico("save")}Save contact</a>
+    <ul class="gh-card-quick">{quick}</ul>
+    {main}
+    <p class="gh-card-quote"><a class="gh-link" href="{_utm("/contact/", slug)}">Request a quote {ARROW}</a></p>
+  </section>
+  <section class="gh-card-sub" aria-labelledby="sub-h">
+    <h2 class="gh-h3" id="sub-h">Stay in touch</h2>
+    <p>Project updates and availability, a few times a year.</p>
+    <form id="sub-form" class="gh-form" name="card-subscribe" method="POST" action="{path}#subscribed" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="card-subscribe">
+      <input type="hidden" name="source" value="{slug}">
+      <input type="hidden" name="page" value="{path}">
+      <p class="gh-hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="gh-field"><label class="gh-field-label" for="sub-name">Name <span class="req" aria-hidden="true">*</span></label><input class="gh-input" id="sub-name" name="name" type="text" required autocomplete="name"></div>
+      <div class="gh-field"><label class="gh-field-label" for="sub-email">Email <span class="req" aria-hidden="true">*</span></label><input class="gh-input" id="sub-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="gh-field"><label class="gh-field-label" for="sub-company">Company (optional)</label><input class="gh-input" id="sub-company" name="company" type="text" autocomplete="organization"></div>
+      <label class="gh-consent"><input type="checkbox" name="consent" value="yes" required>I agree to receive occasional emails from Grand Hill. Unsubscribe anytime.</label>
+      <p class="gh-consent-note">See our <a href="{_utm("/privacy/", slug)}">privacy policy</a>.</p>
+      <button class="gh-btn gh-btn-secondary" type="submit">Sign up</button>
+      <p class="gh-card-err" id="sub-err" role="alert" hidden>That did not go through. Please try again.</p>
+    </form>
+    <div id="subscribed" class="gh-form-success gh-card-done" role="status" tabindex="-1">{CHECK}<div><strong>You are on the list.</strong><p>Thank you. Expect a few emails a year.</p></div></div>
+  </section>
+  <footer class="gh-card-foot"><a href="{_utm("/", slug)}">grandhillcorp.com</a><span>Serving Florida</span><span>Grand Hill, LLC</span></footer>
+</main>
+<script>{CARD_JS}</script>
+</body>
+</html>
+'''
+    os.makedirs(os.path.join(ROOT, "card"), exist_ok=True)
+    with open(os.path.join(ROOT, "card", f"{slug}.html"), "w") as f:
+        f.write(doc)
+    with open(os.path.join(ROOT, "card", f"{slug}.vcf"), "w", newline="") as f:
+        f.write(vcard(p, main_line))
+
+for _p in CARDS["people"]:
+    card_page(_p, CARDS.get("main_line", "").strip())
 
 # ---------------------------------------------------------------- robots + sitemap
 urls = ["/", "/services/"] + [x["path"] for x in ALL] + (["/projects/"] if SHOW_PROJECTS else []) + ["/about/", "/contact/", "/privacy/"]
