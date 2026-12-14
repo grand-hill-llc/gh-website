@@ -53,6 +53,7 @@ html { scroll-padding-top: var(--gh-header-h); }
 .gh-more-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-6, 48px); }
 .gh-more-head .gh-h2 { margin-top: 16px; }
 @media (max-width: 960px) { .gh-cards-3 .gh-service-photo { aspect-ratio: 2 / 1; } }
+@media (max-width: 960px) { .gh-cards-3 { grid-template-columns: 1fr; } .gh-cards-2 { grid-template-columns: 1fr; } }
 /* Related-service cards: same tight text block as the 2 x 2 grid. */
 .gh-cards-3 .gh-service { padding: 0 0 var(--space-3); gap: var(--space-1); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12); overflow: hidden; }
 .gh-cards-3 .gh-service-photo { margin: 0 0 var(--space-1); }

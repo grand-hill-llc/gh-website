@@ -3,7 +3,7 @@
 For every .webp under assets/img that is wider than 1000 px it writes:
   name-800.webp  the same picture, 800 px wide (cards, galleries, side photos)
   name-m.webp    for page headers only (hero-*.webp and the one-word services/*.webp):
-                 a centre crop at 800 x 941, the part of a full-bleed header a phone shows
+                 a centre crop at 640 x 753, the part of a full-bleed header a phone shows
 and records them in assets/img/variants.json. gen.py adds srcset/sizes from that file.
 
 Run after adding or replacing a photo (needs Pillow):
@@ -14,15 +14,15 @@ from PIL import Image
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..")
 IMG = os.path.join(ROOT, "assets", "img")
-MIN_W, SMALL_W, M_W, M_H = 1000, 800, 800, 941
+MIN_W, SMALL_W, M_W, M_H = 1000, 800, 640, 753
 SKIP = ("-800.webp", "-m.webp")
 
 
 def save(im, path, limit):
-    q = 78
+    q = 78  # lowered in steps of 4 until the file fits the limit (floor 40)
     while True:
         im.save(path, "WEBP", quality=q, method=6)
-        if os.path.getsize(path) <= limit or q <= 50:
+        if os.path.getsize(path) <= limit or q <= 40:
             return
         q -= 4
 
@@ -46,13 +46,15 @@ for dirpath, _, files in os.walk(IMG):
         if not is_header:
             manifest[rel] = entry
             continue
-        # Centre crop to the phone header shape, then scale to 800 x 941.
+        # Centre crop to the phone header shape, then scale to 640 x 753.
         target = M_W / M_H
         cw, ch = (round(h * target), h) if w / h > target else (w, round(w / target))
         x, y = (w - cw) // 2, (h - ch) // 2
         crop = im.crop((x, y, x + cw, y + ch)).resize((M_W, M_H), Image.LANCZOS)
-        save(crop, base + "-m.webp", 110_000)
+        # Headers sit under a dark text veil, so stronger compression does not show; it is the LCP image.
+        save(crop, base + "-m.webp", 60_000)
         entry["m"] = rel[:-5] + "-m.webp"
+        entry["mw"] = M_W
         manifest[rel] = entry
 
 with open(os.path.join(IMG, "variants.json"), "w") as f:

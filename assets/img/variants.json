@@ -7,36 +7,42 @@
  "/assets/img/hero-exterior.webp": {
   "h": 941,
   "m": "/assets/img/hero-exterior-m.webp",
+  "mw": 640,
   "small": "/assets/img/hero-exterior-800.webp",
   "w": 1672
  },
  "/assets/img/hero-home.webp": {
   "h": 941,
   "m": "/assets/img/hero-home-m.webp",
+  "mw": 640,
   "small": "/assets/img/hero-home-800.webp",
   "w": 1672
  },
  "/assets/img/hero-interior-home.webp": {
   "h": 941,
   "m": "/assets/img/hero-interior-home-m.webp",
+  "mw": 640,
   "small": "/assets/img/hero-interior-home-800.webp",
   "w": 1672
  },
  "/assets/img/hero-prep-room.webp": {
   "h": 941,
   "m": "/assets/img/hero-prep-room-m.webp",
+  "mw": 640,
   "small": "/assets/img/hero-prep-room-800.webp",
   "w": 1672
  },
  "/assets/img/hero-prep.webp": {
   "h": 941,
   "m": "/assets/img/hero-prep-m.webp",
+  "mw": 640,
   "small": "/assets/img/hero-prep-800.webp",
   "w": 1672
  },
  "/assets/img/hero-residential.webp": {
   "h": 941,
   "m": "/assets/img/hero-residential-m.webp",
+  "mw": 640,
   "small": "/assets/img/hero-residential-800.webp",
   "w": 1672
  },
@@ -108,6 +114,7 @@
  "/assets/img/services/finishes.webp": {
   "h": 1200,
   "m": "/assets/img/services/finishes-m.webp",
+  "mw": 640,
   "small": "/assets/img/services/finishes-800.webp",
   "w": 1600
  },
@@ -134,6 +141,7 @@
  "/assets/img/services/interiors.webp": {
   "h": 1200,
   "m": "/assets/img/services/interiors-m.webp",
+  "mw": 640,
   "small": "/assets/img/services/interiors-800.webp",
   "w": 1600
  },

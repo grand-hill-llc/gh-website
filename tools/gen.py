@@ -209,8 +209,8 @@ try:
 except FileNotFoundError:
     VARIANTS = {}
 # On a phone the header shows only the centre ~800 px of the photo, which is exactly the crop,
-# so a small slot width makes every phone (even 3x screens) take the crop: same pixels, half the bytes.
-SIZES_HEADER = "(max-width: 480px) 260px, 100vw"
+# so a slot width under crop width / 3 makes every phone (even 3x screens) take the crop.
+SIZES_HEADER = "(max-width: 480px) 210px, 100vw"
 SIZES_CARD = "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 600px"
 
 def _srcset_attrs(tag):
@@ -220,7 +220,7 @@ def _srcset_attrs(tag):
     v = VARIANTS[m.group(2)]
     header = 'fetchpriority="high"' in tag or "fetchpriority=high" in tag or "gh-hero-slide" in tag
     if header and "m" in v:
-        srcset, sizes = f'{v["m"]} 800w, {m.group(2)} {v["w"]}w', SIZES_HEADER
+        srcset, sizes = f'{v["m"]} {v.get("mw", 800)}w, {m.group(2)} {v["w"]}w', SIZES_HEADER
     else:
         srcset, sizes = f'{v["small"]} 800w, {m.group(2)} {v["w"]}w', SIZES_CARD
     attr = "data-srcset" if m.group(1) == "data-src" else "srcset"
@@ -233,7 +233,7 @@ def responsive(doc):
         href = m.group(1); v = VARIANTS.get(href)
         if not v or "m" not in v:
             return m.group(0)
-        return m.group(0)[:-1] + f' imagesrcset="{v["m"]} 800w, {href} {v["w"]}w" imagesizes="{SIZES_HEADER}">'
+        return m.group(0)[:-1] + f' imagesrcset="{v["m"]} {v.get("mw", 800)}w, {href} {v["w"]}w" imagesizes="{SIZES_HEADER}">'
     return re.sub(r'<link rel="preload" as="image" href="([^"]+)"[^>]*>', _preload, doc)
 
 

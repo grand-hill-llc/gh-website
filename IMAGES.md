@@ -134,7 +134,7 @@ One per scope card on each service page.
 
 ## Phone-sized copies (responsive images)
 
-Every photo wider than 1000 px has an 800 px copy (`name-800.webp`), and each page header also has a phone-shaped centre crop (`name-m.webp`, 800 x 941). `tools/gen.py` reads `assets/img/variants.json` and adds `srcset`/`sizes` to every `<img>`, so phones download the small files while desktops keep the full ones. After adding or replacing a photo, run (needs Pillow):
+Every photo wider than 1000 px has an 800 px copy (`name-800.webp`), and each page header also has a phone-shaped centre crop (`name-m.webp`, 640 x 753, about 60 KB). `tools/gen.py` reads `assets/img/variants.json` and adds `srcset`/`sizes` to every `<img>`, so phones download the small files while desktops keep the full ones. After adding or replacing a photo, run (needs Pillow):
 
 ```
 python3 tools/make_variants.py && python3 tools/gen.py .
