@@ -317,9 +317,14 @@ def footer():
 def gtag_snippet(path):
     if not GOOGLE_TAG:
         return ""
-    s = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GOOGLE_TAG}"></script>\n'
-         '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());'
-         + ('gtag("event","generate_lead");' if path == "/thank-you/" else "") + '</script>\n')
+    # The dataLayer is set up at once, so nothing pushed early is lost; the container itself
+    # (about 185 KB) is fetched only after the page has loaded, so it no longer competes with
+    # the header photo for bandwidth on slow phones. Trade-off: a visit that leaves before the
+    # page finishes loading is not recorded.
+    s = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());'
+         + ('gtag("event","generate_lead");' if path == "/thank-you/" else "")
+         + 'addEventListener("load",function(){setTimeout(function(){var t=document.createElement("script");t.async=true;'
+         + f't.src="https://www.googletagmanager.com/gtm.js?id={GOOGLE_TAG}";document.head.appendChild(t);}},0);}});</script>\n')
     return s
 
 def page(path, title, desc, body, current="", transparent=False, noindex=False, extra_head="", scripts=True):
