@@ -53,11 +53,26 @@ html { scroll-padding-top: var(--gh-header-h); }
 .gh-more-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-6, 48px); }
 .gh-more-head .gh-h2 { margin-top: 16px; }
 @media (max-width: 960px) { .gh-cards-3 .gh-service-photo { aspect-ratio: 2 / 1; } }
+/* Related-service cards: same tight text block as the 2 x 2 grid. */
+.gh-cards-3 .gh-service { padding: 0 0 var(--space-3); gap: var(--space-1); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12); overflow: hidden; }
+.gh-cards-3 .gh-service-photo { margin: 0 0 var(--space-1); }
+.gh-cards-3 .gh-service .gh-h4 { margin: var(--space-2) var(--space-3) 0; }
+.gh-cards-3 .gh-service p { margin: 0 var(--space-3) var(--space-1); }
+.gh-cards-3 .gh-service .gh-link { margin: 0 var(--space-3); align-self: flex-start; }
+.gh-cards-3 .gh-service .gh-h4 + p { margin-top: -2px; }
 @media (max-width: 640px) { .gh-more-head { flex-direction: column; align-items: flex-start; } }
-.gh-cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
-.gh-cards-4 .gh-service-photo { aspect-ratio: 4 / 3; }
-@media (max-width: 1100px) { .gh-cards-4 { grid-template-columns: repeat(2, 1fr); } .gh-cards-4 .gh-service-photo { aspect-ratio: 2 / 1; } }
-@media (max-width: 960px) { .gh-cards-3 { grid-template-columns: 1fr; } .gh-cards-2 { grid-template-columns: 1fr; } }
+/* Four services as a compact 2 x 2 grid: wide, short photos and tight padding. */
+.gh-cards-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+.gh-cards-4 .gh-service, .gh-services-landing .gh-cards-4 .gh-service { padding: var(--space-3) var(--space-4); gap: var(--space-1); }
+.gh-cards-4 .gh-service-photo, .gh-services-landing .gh-cards-4 .gh-service-photo { aspect-ratio: 5 / 2; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-4)) var(--space-2); }
+.gh-cards-4 .gh-service .gh-h4 { margin-top: var(--space-1); font-size: 22px; }
+.gh-cards-4 .gh-service p { margin: 0 0 var(--space-1); font-size: 15.5px; max-width: 50ch; }
+.gh-cards-4 .gh-service .gh-h4 + p { margin-top: -2px; }
+@media (max-width: 900px) {
+  .gh-cards-4 .gh-service, .gh-services-landing .gh-cards-4 .gh-service { padding: var(--space-3) var(--space-3) var(--space-4); }
+  .gh-cards-4 .gh-service-photo, .gh-services-landing .gh-cards-4 .gh-service-photo { margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-2); }
+  .gh-cards-4 .gh-service .gh-h4 { font-size: 20px; }
+}
 @media (max-width: 640px) { .gh-cards-4 { grid-template-columns: 1fr; } }
 
 .gh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
@@ -201,8 +216,6 @@ html { scroll-padding-top: var(--gh-header-h); }
 
 /* Service photos: slot until the real shot exists at /assets/img/services/<service>.webp */
 .gh-photo > .gh-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.gh-capability-photo img[src*="painting-occupied-buildings"] { object-position: 85% center; }
-.gh-capability-photo img[src*="interiors-commercial-flooring"] { object-position: center 65%; }
 .gh-service-photo { aspect-ratio: 2 / 1; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-2); }
 .gh-service-photo.is-row { margin: var(--space-4) 0 0; }
 .gh-service-photo .gh-photo-caption { left: 12px; right: 12px; letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -253,6 +266,17 @@ html { scroll-padding-top: var(--gh-header-h); }
 .gh-capability-photo .gh-photo-caption { left: 12px; right: 12px; letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gh-capability .gh-h4 { margin-bottom: var(--space-1); }
 .gh-capability p { color: var(--ink-muted); margin: 0; }
+/* "In detail" cards: white surface on the tinted section, photo flush to the top, accent rule on hover. */
+.gh-capability { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .12); transition: transform .25s ease, box-shadow .25s ease, border-top-color .25s ease; overflow: hidden; }
+.gh-capability .gh-capability-photo { margin: 0; overflow: hidden; }
+.gh-capability .gh-capability-photo img { transition: transform .6s ease; }
+.gh-capability .gh-h4 { margin: var(--space-3) var(--space-3) var(--space-1); }
+.gh-capability p { margin: 0 var(--space-3) var(--space-3); font-size: 15.5px; }
+@media (hover: hover) {
+  .gh-capability:hover { transform: translateY(-3px); border-top-color: var(--accent); box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 16px 32px -14px rgba(0, 0, 0, .2); }
+  .gh-capability:hover .gh-capability-photo img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .gh-capability, .gh-capability .gh-capability-photo img { transition: none; } .gh-capability:hover { transform: none; } .gh-capability:hover .gh-capability-photo img { transform: none; } }
 @media (max-width: 1000px) { .gh-capabilities.is-3 { grid-template-columns: 1fr; } .gh-capabilities, .gh-capabilities.is-5 { grid-template-columns: repeat(2, 1fr); } .gh-capabilities.is-5 > .gh-capability, .gh-capabilities.is-5 > .gh-capability:nth-child(n+4) { grid-column: auto; } .gh-capabilities.is-5 > .gh-capability:nth-child(n+4) .gh-capability-photo { aspect-ratio: 4 / 3; } }
 @media (max-width: 600px) { .gh-capabilities, .gh-capabilities.is-5 { grid-template-columns: 1fr; } }
 
@@ -286,6 +310,8 @@ html { scroll-padding-top: var(--gh-header-h); }
   .gh-nav.is-open .gh-subnav a[aria-current="page"] { color: var(--accent-text); }
   .gh-header-transparent .gh-nav.is-open .gh-subnav a[aria-current="page"] { color: var(--accent-text-inverse); }
   .gh-nav.is-open .gh-subnav a:first-child { border-bottom: 0; margin-bottom: 0; }
+  .gh-nav.is-open .gh-nav-item > a { display: block; }
+  .gh-nav.is-open .gh-subnav-panel { padding-top: 4px; padding-bottom: 4px; }
 }
 
 /* Service cards: the whole card is the link (stretched link, one real <a> per card) */
@@ -353,6 +379,16 @@ html { scroll-padding-top: var(--gh-header-h); }
 .gh-method.is-4 h3 { font-size: 24px; }
 @media (max-width: 1000px) { .gh-method.is-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px) { .gh-method.is-4 { grid-template-columns: 1fr; } }
+/* Process as a timeline: numbered markers on a connecting rule, each step on its own panel, the handoff in accent. */
+.gh-timeline { position: relative; counter-reset: tl; gap: var(--space-3); }
+.gh-section-head + .gh-timeline { margin-top: var(--space-8); }
+.gh-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: var(--stroke-rule) solid var(--line); }
+.gh-timeline li { position: relative; border-top: 0; padding: var(--space-6) var(--space-3) var(--space-4); background: var(--surface-alt); counter-increment: tl; }
+.gh-section-alt .gh-timeline li { background: var(--surface); }
+.gh-timeline li::after { content: "0" counter(tl); position: absolute; top: -20px; left: var(--space-3); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: var(--stroke-rule) solid var(--ink); font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+.gh-timeline li:last-child::after { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.gh-timeline h3 { margin-bottom: var(--space-2); }
+@media (max-width: 1000px) { .gh-timeline::before { display: none; } .gh-timeline { row-gap: var(--space-6); } }
 
 
 /* Real project photos with credit */
@@ -505,6 +541,9 @@ html { scroll-padding-top: var(--gh-header-h); }
 
 .gh-featured .gh-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5, 40px); }
 .gh-featured .gh-h3 { margin-bottom: var(--space-2); }
+.gh-featured-copy .gh-h2 { margin: var(--space-2) 0 var(--space-5, 40px); }
+.gh-featured-copy .gh-h2 + .gh-h3 { margin-top: 0; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.gh-featured-copy .gh-eyebrow { margin: 0; }
 @media (max-width: 480px) { .gh-featured .gh-actions .gh-btn { width: 100%; } }
 
 .gh-services-landing .gh-band + .gh-section { padding-top: 72px; padding-bottom: 96px; }
@@ -526,7 +565,6 @@ html { scroll-padding-top: var(--gh-header-h); }
 .gh-side-social { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 
 .gh-service-photo .gh-photo-img { object-fit: cover; }
-.gh-cards-4 .gh-service:nth-child(2) .gh-photo-img { object-position: 50% 40%; }
 
 .gh-contact-side .gh-side-photo img { object-position: 50% 50%; }
 
@@ -541,3 +579,13 @@ html { scroll-padding-top: var(--gh-header-h); }
 .gh-legal-doc p { max-width: 68ch; }
 .gh-footer .gh-footer-legal a { color: inherit; text-decoration: none; }
 .gh-footer .gh-footer-legal a:hover { color: var(--ink-inverse); text-decoration: underline; }
+
+/* Frequently asked questions (residential page) */
+.gh-faq { border-top: var(--stroke-hairline) solid var(--line); }
+.gh-faq-item { border-bottom: var(--stroke-hairline) solid var(--line); }
+.gh-faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; font-size: 18px; font-weight: 500; color: var(--ink); }
+.gh-faq-item summary::-webkit-details-marker { display: none; }
+.gh-faq-item summary::after { content: "+"; flex: none; font-size: 24px; line-height: 1; font-weight: 300; color: var(--accent); }
+.gh-faq-item[open] summary::after { content: "\2212"; }
+.gh-faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gh-faq-item p { margin: 0 0 var(--space-3); max-width: 62ch; color: var(--ink-muted); }

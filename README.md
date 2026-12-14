@@ -46,7 +46,7 @@ Each scope card on a service page has its own photo slot (4:3, 1600x1200, under 
 - `finishes-stucco-and-eifs.webp`
 - `finishes-wallcoverings.webp`
 - `interiors-cashwrap-and-fixture-installation.webp`
-- `interiors-commercial-flooring.webp`
+- `interiors-flooring.webp`
 - `interiors-fixture-and-component-roll-outs.webp`
 - `interiors-interior-wall-and-fixture-repairs.webp`
 - `painting-exterior-painting.webp`

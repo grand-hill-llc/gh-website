@@ -1,0 +1,160 @@
+{
+ "/assets/img/contact-walkthrough.webp": {
+  "h": 675,
+  "small": "/assets/img/contact-walkthrough-800.webp",
+  "w": 1200
+ },
+ "/assets/img/hero-exterior.webp": {
+  "h": 941,
+  "m": "/assets/img/hero-exterior-m.webp",
+  "small": "/assets/img/hero-exterior-800.webp",
+  "w": 1672
+ },
+ "/assets/img/hero-home.webp": {
+  "h": 941,
+  "m": "/assets/img/hero-home-m.webp",
+  "small": "/assets/img/hero-home-800.webp",
+  "w": 1672
+ },
+ "/assets/img/hero-interior-home.webp": {
+  "h": 941,
+  "m": "/assets/img/hero-interior-home-m.webp",
+  "small": "/assets/img/hero-interior-home-800.webp",
+  "w": 1672
+ },
+ "/assets/img/hero-prep-room.webp": {
+  "h": 941,
+  "m": "/assets/img/hero-prep-room-m.webp",
+  "small": "/assets/img/hero-prep-room-800.webp",
+  "w": 1672
+ },
+ "/assets/img/hero-prep.webp": {
+  "h": 941,
+  "m": "/assets/img/hero-prep-m.webp",
+  "small": "/assets/img/hero-prep-800.webp",
+  "w": 1672
+ },
+ "/assets/img/hero-residential.webp": {
+  "h": 941,
+  "m": "/assets/img/hero-residential-m.webp",
+  "small": "/assets/img/hero-residential-800.webp",
+  "w": 1672
+ },
+ "/assets/img/projects/residential-a46.webp": {
+  "h": 900,
+  "small": "/assets/img/projects/residential-a46-800.webp",
+  "w": 1200
+ },
+ "/assets/img/projects/residential-arcos.webp": {
+  "h": 900,
+  "small": "/assets/img/projects/residential-arcos-800.webp",
+  "w": 1200
+ },
+ "/assets/img/projects/residential-celeste.webp": {
+  "h": 900,
+  "small": "/assets/img/projects/residential-celeste-800.webp",
+  "w": 1200
+ },
+ "/assets/img/projects/residential-entrada.webp": {
+  "h": 900,
+  "small": "/assets/img/projects/residential-entrada-800.webp",
+  "w": 1200
+ },
+ "/assets/img/projects/residential-sala-2.webp": {
+  "h": 900,
+  "small": "/assets/img/projects/residential-sala-2-800.webp",
+  "w": 1200
+ },
+ "/assets/img/projects/residential-sala.webp": {
+  "h": 900,
+  "small": "/assets/img/projects/residential-sala-800.webp",
+  "w": 1200
+ },
+ "/assets/img/services/card-commercial.webp": {
+  "h": 675,
+  "small": "/assets/img/services/card-commercial-800.webp",
+  "w": 1200
+ },
+ "/assets/img/services/card-residential.webp": {
+  "h": 675,
+  "small": "/assets/img/services/card-residential-800.webp",
+  "w": 1200
+ },
+ "/assets/img/services/finishes-caulking-and-sealing.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/finishes-caulking-and-sealing-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/finishes-pressure-washing.webp": {
+  "h": 900,
+  "small": "/assets/img/services/finishes-pressure-washing-800.webp",
+  "w": 1200
+ },
+ "/assets/img/services/finishes-protective-and-specialty-coatings.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/finishes-protective-and-specialty-coatings-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/finishes-stucco-and-eifs.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/finishes-stucco-and-eifs-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/finishes-wallcoverings.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/finishes-wallcoverings-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/finishes.webp": {
+  "h": 1200,
+  "m": "/assets/img/services/finishes-m.webp",
+  "small": "/assets/img/services/finishes-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/interiors-cashwrap-and-fixture-installation.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/interiors-cashwrap-and-fixture-installation-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/interiors-fixture-and-component-roll-outs.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/interiors-fixture-and-component-roll-outs-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/interiors-flooring.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/interiors-flooring-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/interiors-interior-wall-and-fixture-repairs.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/interiors-interior-wall-and-fixture-repairs-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/interiors.webp": {
+  "h": 1200,
+  "m": "/assets/img/services/interiors-m.webp",
+  "small": "/assets/img/services/interiors-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/painting-exterior-painting.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/painting-exterior-painting-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/painting-interior-painting.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/painting-interior-painting-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/painting-occupied-buildings.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/painting-occupied-buildings-800.webp",
+  "w": 1600
+ },
+ "/assets/img/services/painting-surface-preparation-and-repair.webp": {
+  "h": 1200,
+  "small": "/assets/img/services/painting-surface-preparation-and-repair-800.webp",
+  "w": 1600
+ }
+}

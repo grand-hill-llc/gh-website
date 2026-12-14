@@ -120,7 +120,10 @@
   async function show(index) {
     var ticket = ++request;
     var image = slides[index];
-    if (!image.src) image.src = image.dataset.src;
+    if (!image.src) {
+      if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+    }
     try { await image.decode(); } catch (_) { schedule(); return; }
     if (ticket !== request) return;
     slides[current].classList.remove('is-active');

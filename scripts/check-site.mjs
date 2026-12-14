@@ -50,7 +50,7 @@ for (const f of pages) {
     if (!existsSync(target(u))) err(f, `broken reference ${u}`);
   }
   for (const m of h.matchAll(/target="_blank"(?![^>]*rel="[^"]*noopener)/g)) err(f, "target=_blank without rel=noopener");
-  if (/lorem|placeholder|sample project|TODO/i.test(h.replace(/placeholder="[^"]*"/g, ""))) warn(f, "contains placeholder-like text");
+  if (/lorem|placeholder|sample project|TODO/i.test(h.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/placeholder="[^"]*"/g, ""))) warn(f, "contains placeholder-like text");
   if (/\bashton\b/i.test(h)) err(f, "mentions Ashton (decision: no credit)");
 }
 

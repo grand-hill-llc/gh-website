@@ -63,8 +63,8 @@ def svc_photo(key, label, alt, cls="gh-service-photo"):
 
 SVC_PHOTOS = {
   "painting": ("Painting", "Warm-white Florida apartment exterior with crisp trim and dark windows"),
-  "finishes": ("Finishes", "Textured ivory stucco facade with a recessed control joint and crisp corner"),
-  "interiors": ("Interiors", "Retail interior with new flooring and installed fixtures"),
+  "finishes": ("Finishes", "Corner of a Florida home with fresh hand-troweled stucco, a control joint and white window trim"),
+  "interiors": ("Interiors", "Family room with new light oak vinyl plank flooring and a sliding door to a screened lanai"),
 }
 
 CRUMB = {"/services/":"Services","/services/finishes-and-surface-care/":"Finishes and surface care","/services/interiors-and-flooring/":"Interiors and flooring","/services/commercial-painting/":"Commercial painting","/services/residential-painting/":"Residential painting","/projects/":"Projects","/about/":"About","/contact/":"Contact"}
@@ -75,28 +75,62 @@ NAV = [("Services", "/services/")] + ([("Projects", "/projects/")] if SHOW_PROJE
 SERVICES = [
   dict(slug="finishes-and-surface-care", key="finishes", name="Finishes & surface care", path="/services/finishes-and-surface-care/",
        title="Stucco, EIFS, Pressure Washing & Coatings | Grand Hill",
-       desc="Stucco and EIFS repair and installation, pressure washing, caulking, protective coatings and wallcoverings for commercial and residential projects across Florida.",
+       desc="Stucco and EIFS repair and installation, pressure washing, caulking, protective coatings and wallcoverings for residential and commercial projects across Florida.",
        h1="Stucco and coatings that stand up to Florida.",
        short="Stucco and EIFS, pressure washing, protective coatings and wallcoverings, applied to the architect's intent.",
        lede="Finishes are what people see and what the weather tests. We prepare each surface so the finish lasts, and we specify and apply it with attention to material, color and the architect's intent.",
        items=["Stucco and EIFS repair and installation", "Pressure washing", "Caulking and sealing", "Protective and specialty coatings", "Wallcoverings"],
        stype="Architectural finishes and surface care"),
   dict(slug="interiors-and-flooring", key="interiors", name="Interiors & flooring", path="/services/interiors-and-flooring/",
-       title="Commercial Flooring & Interior Repairs | Grand Hill",
-       desc="Flooring, interior repairs and store fixture installs for retail and commercial spaces in Florida, scheduled around opening hours with one point of contact.",
-       h1="Flooring and interiors, ready for opening day.",
-       short="Commercial flooring, interior wall and fixture repairs, and fixture installs, scheduled around your operations.",
-       lede="Flooring and interior work for retail and commercial spaces, planned around opening hours and delivered with one point of contact at Grand Hill. Repairs and installs are documented and inspected before handoff.",
-       items=["Flooring: VCT, LVP, carpet tile, ceramic tile and welded-seam sheet vinyl", "Interior wall and fixture repairs", "Cashwrap and fixture installation", "Fixture and component roll-outs"],
-       stype="Commercial flooring and interior repairs"),
+       title="Flooring & Interior Repairs in Florida | Grand Hill",
+       desc="Flooring installation and repair and interior repairs for homes and commercial spaces in Florida, plus store fixture installs, with one point of contact.",
+       h1="Flooring and interiors, ready to live and work in.",
+       short="Flooring for homes and commercial spaces, interior wall and fixture repairs, and fixture installs, scheduled around you.",
+       lede="Flooring and interior work for homes and commercial spaces, planned around your household or your opening hours and delivered with one point of contact at Grand Hill. Repairs and installs are documented and inspected before handoff.",
+       items=["Flooring: LVP, ceramic tile, carpet tile, VCT and welded-seam sheet vinyl", "Interior wall and fixture repairs", "Cashwrap and fixture installation", "Fixture and component roll-outs"],
+       stype="Flooring and interior repairs"),
 ]
 
 
-# ---------------------------------------------------------------- AUDIENCE DATA (commercial / residential painting services)
+# ---------------------------------------------------------------- AUDIENCE DATA (residential / commercial painting services)
 def _ico(p):
     return f'<svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{p}</svg>'
 
 AUDIENCES = [
+  dict(slug="residential-painting", path="/services/residential-painting/", name="Residential painting", short_name="Residential", eyebrow="Painting · Residential", img="hero-residential.webp",
+       card_blurb="Interior and exterior painting for homes, condos and HOAs, inspected before handoff.",
+       title="Residential Painting in Florida | Grand Hill",
+       desc="Interior and exterior painting for homes in Florida: careful preparation, a clear written scope and a finish inspected before handoff.",
+       h1="Your home, painted with care.",
+       short="Interior and exterior painting for homes, with careful preparation, a clear written scope and a finish inspected before handoff.",
+       lede="A home repaint should be straightforward. We walk the property with you, write down the scope and colors, protect your space, prepare every surface and inspect the finish before we call it done.",
+       cards_eyebrow="Who we work with", cards_h="Built for homes and communities.",
+       cards=[
+         ("Homeowners", _ico('<path d="M3 11l9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/>'), "Interior and exterior repaints with a written scope and agreed colors."),
+         ("Townhomes and condos", _ico('<rect x="3" y="10" width="7" height="11"/><rect x="12" y="3" width="9" height="18"/><path d="M15 8h3M15 12h3M15 16h3M6 14h1M6 18h1"/>'), "Units and shared exteriors painted with clear scheduling for neighbors."),
+         ("HOAs and community associations", _ico('<rect x="4" y="4" width="16" height="16"/><path d="M4 10h16M10 4v16"/>'), "Exteriors and common areas planned and documented for the board."),
+         ("Landlords and rental properties", _ico('<rect x="5" y="4" width="14" height="17"/><path d="M9 4V2h6v2"/><path d="M9 11h6M9 15h4"/>'), "Repaints planned around tenant turnovers."),
+       ],
+       steps_h="How a home project runs.",
+       steps=[("Walk and scope", "We walk the property with you and write down the scope and colors."),
+              ("Protect and prepare", "Floors and furniture are protected, and surfaces are cleaned, repaired and primed."),
+              ("Paint", "Coats are applied to specification, one area at a time."),
+              ("Final walkthrough", "We check the finish against the scope before handoff.")],
+       related=["/services/finishes-and-surface-care/", "/services/interiors-and-flooring/"], sibling="/services/commercial-painting/",
+       caps=[("Interior painting", "Walls, ceilings and trim in the rooms you live in, finished to one consistent standard.", "residential-sala.webp", "Open living room with a vaulted ceiling, skylights and freshly painted white walls"),
+             ("Exterior painting", "Home exteriors prepared and coated to stand up to Florida sun, humidity and rain.", "residential-celeste.webp", "Light blue siding with freshly painted navy window trim and a new hedge"),
+             ("Surface preparation and repair", "Cleaning, patching and priming before any coat goes on.", "residential-entrada.webp", "Covered stucco entry painted olive green with a white double front door")],
+       work=[("residential-arcos.webp", "Peach stucco home with arched windows, a tile roof and an arched entry", "Residential exterior."),
+             ("residential-a46.webp", "Two-story white stucco home with red shutters and a brick paver driveway", "Residential exterior.")],
+       work_h="Residential work in Florida.",
+       faq=[("How long does a home repaint take?", "It depends on the size of the home, the condition of the surfaces and the weather. Your written estimate includes the schedule, so you know the start date and how long the work will take before we begin."),
+            ("Do I need to be home while you work?", "No. Before work starts we agree on access, working hours and which rooms or sides of the house we will be in each day."),
+            ("Can you help me choose colors?", "Yes. Our team brings an architectural eye to color selection. We suggest colors and sheens for each surface, and every color is agreed in writing before painting starts."),
+            ("What happens to my floors and furniture?", "Floors, furniture and fixtures are covered before any work starts, and each area is cleaned before the final walkthrough."),
+            ("Do you work with HOAs and condo associations?", "Yes. We work with boards and property managers on exteriors and common areas, with a written scope, a schedule residents can plan around and documentation for the board."),
+            ("Do you also install flooring in homes?", "Yes. We install and repair flooring in homes as well as commercial spaces, including LVP and ceramic tile."),
+            ("Which areas do you serve?", "We are based in Central Florida and take on residential projects across the state.")],
+       stype="Residential painting", audience="Homeowners in Florida"),
   dict(slug="commercial-painting", path="/services/commercial-painting/", name="Commercial painting", short_name="Commercial", eyebrow="Painting · Commercial", img="hero-exterior.webp",
        card_blurb="Retail, offices and multifamily, planned around your operations.",
        title="Commercial Painting Contractor in Florida | Grand Hill",
@@ -125,56 +159,83 @@ AUDIENCES = [
        work=[("commercial-01.webp", "Commercial building with a tile roof, arched entrance and pale green and cream stucco", "Commercial exterior."),
              ("commercial-02.webp", "Side of a one-story commercial building with palms and large windows", "Commercial exterior, side elevation.")],
        stype="Commercial painting", audience="Owners and managers of retail, office and multifamily properties"),
-  dict(slug="residential-painting", path="/services/residential-painting/", name="Residential painting", short_name="Residential", eyebrow="Painting · Residential", img="hero-detail.webp",
-       card_blurb="Interior and exterior painting for homes, inspected before handoff.",
-       title="Residential Painting in Florida | Grand Hill",
-       desc="Interior and exterior painting for homes in Florida: careful preparation, a clear written scope and a finish inspected before handoff.",
-       h1="Residential painting, done carefully.",
-       short="Interior and exterior painting for homes, with careful preparation, a clear written scope and a finish inspected before handoff.",
-       lede="A home repaint should be straightforward. We walk the property with you, write down the scope and colors, protect your space, prepare every surface and inspect the finish before we call it done.",
-       cards_eyebrow="Who we work with", cards_h="Built for homes and communities.",
-       cards=[
-         ("Homeowners", _ico('<path d="M3 11l9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/>'), "Interior and exterior repaints with a written scope and agreed colors."),
-         ("Townhomes and condos", _ico('<rect x="3" y="10" width="7" height="11"/><rect x="12" y="3" width="9" height="18"/><path d="M15 8h3M15 12h3M15 16h3M6 14h1M6 18h1"/>'), "Units and shared exteriors painted with clear scheduling for neighbors."),
-         ("HOAs and community associations", _ico('<rect x="4" y="4" width="16" height="16"/><path d="M4 10h16M10 4v16"/>'), "Exteriors and common areas planned and documented for the board."),
-         ("Landlords and rental properties", _ico('<rect x="5" y="4" width="14" height="17"/><path d="M9 4V2h6v2"/><path d="M9 11h6M9 15h4"/>'), "Repaints planned around tenant turnovers."),
-       ],
-       steps_h="How a home project runs.",
-       steps=[("Walk and scope", "We walk the property with you and write down the scope and colors."),
-              ("Protect and prepare", "Floors and furniture are protected, and surfaces are cleaned, repaired and primed."),
-              ("Paint", "Coats are applied to specification, one area at a time."),
-              ("Final walkthrough", "We check the finish against the scope before handoff.")],
-       related=["/services/finishes-and-surface-care/"], sibling="/services/commercial-painting/",
-       caps=[("Interior painting", "Walls, ceilings and trim in the rooms you live in, finished to one consistent standard.", "residential-04.webp", "Open living room with vaulted ceiling, skylights and freshly painted walls"),
-             ("Exterior painting", "Home exteriors prepared and coated to stand up to Florida sun, humidity and rain.", "residential-03.webp", "Pink stucco home with arched entry and white trim"),
-             ("Surface preparation and repair", "Cleaning, patching and priming before any coat goes on.", "residential-05.webp", "Covered stucco entry with double front door and brick paver walkway")],
-       work=[("residential-01.webp", "Two-story gray stucco home with dark shutters and landscaped grounds", "Residential exterior."),
-             ("residential-02.webp", "Two-story white stucco home with red shutters and a brick paver driveway", "Residential exterior.")],
-       work_h="Residential work in Florida.",
-       stype="Residential painting", audience="Homeowners in Florida"),
 ]
 
 
 _AUD_BY_PATH_ = {a["path"]: a for a in AUDIENCES}
 _SVC_BY_PATH = {x["path"]: x for x in SERVICES}
 _CARD = {"finishes-and-surface-care": "Stucco, EIFS, pressure washing, coatings and wallcoverings.",
-         "interiors-and-flooring": "Flooring, wall and fixture repairs, and fixture installs."}
+         "interiors-and-flooring": "Flooring for homes and businesses, plus wall and fixture repairs and installs."}
 for _x in SERVICES: _x["card_blurb"] = _CARD[_x["slug"]]
-ALL = AUDIENCES + SERVICES   # order shown in menus, footer and cards: commercial first
+ALL = AUDIENCES + SERVICES   # order shown in menus, footer and cards: residential first
 
+# Card photos for the two painting services (home and Services pages). Illustrative generated images,
+# like the Finishes and Interiors cards; the real project photos stay in each page's "Recent work".
 AUD_CARD_REAL = {
-  "commercial-painting": ("commercial-01.webp", "Commercial building with a tile roof, arched entrance and pale green and cream stucco", 680, 510),
-  "residential-painting": ("residential-02.webp", "Two-story white stucco home with red shutters and a brick paver driveway", 600, 800),
+  "residential-painting": ("/assets/img/services/card-residential.webp", "Sage green Florida home with navy shutters and a landscaped front yard", 1200, 675),
+  "commercial-painting": ("/assets/img/services/card-commercial.webp", "Single-story stucco office and retail building with a covered walkway, seen from its parking lot", 1200, 675),
 }
 
 def card_photo(x, heading_cls="gh-service-photo"):
     real = AUD_CARD_REAL.get(x.get("slug"))
     if real and heading_cls == "gh-service-photo":
-        return (f'<div class="gh-photo {heading_cls}"><img class="gh-photo-img" src="/assets/img/projects/{real[0]}" alt="{real[1]}" '
+        return (f'<div class="gh-photo {heading_cls}"><img class="gh-photo-img" src="{real[0]}" alt="{real[1]}" '
                 f'width="{real[2]}" height="{real[3]}" loading="lazy" decoding="async"></div>')
     if "img" in x:
         return f'<div class="gh-photo {heading_cls}"><img class="gh-photo-img" src="/assets/img/{x["img"]}" alt="" width="1672" height="941" loading="lazy" decoding="async" onerror="this.remove()"></div>'
     return svc_photo(x["key"], *SVC_PHOTOS[x["key"]])
+
+# Render-blocking fix. The web fonts load without holding up the first paint (they already use
+# display=swap, so text shows in the fallback font and switches when Inter arrives), and the
+# three site stylesheets are inlined as one minified <style> instead of three blocking requests.
+# Edit assets/css/*.css as before; the next gen run picks the changes up.
+FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+
+def _min_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip()
+
+SITE_CSS = _min_css("".join(open(os.path.join(ROOT, "assets", "css", f)).read() + "\n" for f in ("tokens.css", "components.css", "site.css")))
+
+# Responsive images: tools/make_variants.py writes an 800 px copy of every large photo
+# (and a phone-shaped centre crop of each page header) plus assets/img/variants.json.
+# Every <img> that points at one of those photos gets srcset/sizes, so phones stop
+# downloading 1600 px files. Headers (fetchpriority=high or carousel slides) offer the crop.
+try:
+    with open(os.path.join(ROOT, "assets", "img", "variants.json")) as _f:
+        VARIANTS = json.load(_f)
+except FileNotFoundError:
+    VARIANTS = {}
+# On a phone the header shows only the centre ~800 px of the photo, which is exactly the crop,
+# so a small slot width makes every phone (even 3x screens) take the crop: same pixels, half the bytes.
+SIZES_HEADER = "(max-width: 480px) 260px, 100vw"
+SIZES_CARD = "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 600px"
+
+def _srcset_attrs(tag):
+    m = re.search(r'\s(src|data-src)="(/assets/img/[^"]+\.webp)"', tag)
+    if not m or "srcset=" in tag or m.group(2) not in VARIANTS:
+        return tag
+    v = VARIANTS[m.group(2)]
+    header = 'fetchpriority="high"' in tag or "fetchpriority=high" in tag or "gh-hero-slide" in tag
+    if header and "m" in v:
+        srcset, sizes = f'{v["m"]} 800w, {m.group(2)} {v["w"]}w', SIZES_HEADER
+    else:
+        srcset, sizes = f'{v["small"]} 800w, {m.group(2)} {v["w"]}w', SIZES_CARD
+    attr = "data-srcset" if m.group(1) == "data-src" else "srcset"
+    return tag[:-1].rstrip() + f' {attr}="{srcset}" sizes="{sizes}">'
+
+def responsive(doc):
+    doc = re.sub(r"<img\b[^>]*>", lambda m: _srcset_attrs(m.group(0)), doc)
+    # A preload for a header photo must offer the same candidates as the <img>.
+    def _preload(m):
+        href = m.group(1); v = VARIANTS.get(href)
+        if not v or "m" not in v:
+            return m.group(0)
+        return m.group(0)[:-1] + f' imagesrcset="{v["m"]} 800w, {href} {v["w"]}w" imagesizes="{SIZES_HEADER}">'
+    return re.sub(r'<link rel="preload" as="image" href="([^"]+)"[^>]*>', _preload, doc)
+
 
 def more_services(current_path, cls="gh-section"):
     """Photo cards for the other services, shown at the bottom of every service page."""
@@ -243,9 +304,9 @@ def footer():
   <div class="gh-container">
     <div class="gh-footer-top">
       <div><a class="gh-footer-logo" href="/" aria-label="Grand Hill, home"><img src="/assets/logo/grand-hill-logo-reversed-transparent.svg" alt="Grand Hill" width="189" height="40"></a>
-        <p class="gh-footer-tag">Painting, finishes and flooring for commercial and residential projects across Florida. Direct, accountable and careful with every surface.</p></div>
+        <p class="gh-footer-tag">Painting, finishes and flooring for residential and commercial projects across Florida. Direct, accountable and careful with every surface.</p></div>
       <div><h4>Contact</h4><ul>{("<li>" + PHONE + "</li>") if PHONE else ""}<li><a class="gh-soc-link" href="mailto:{EMAIL}">{SOC["mail"]}{EMAIL}</a></li>{('<li><a class="gh-soc-link" href="' + INSTAGRAM + '" target="_blank" rel="noopener">' + SOC["instagram"] + 'Instagram</a></li>') if INSTAGRAM else ""}{('<li><a class="gh-soc-link" href="' + FACEBOOK + '" target="_blank" rel="noopener">' + SOC["facebook"] + 'Facebook</a></li>') if FACEBOOK else ""}</ul></div>
-      <div><h4>Services</h4><ul><li><a href="/services/commercial-painting/">Commercial painting</a></li><li><a href="/services/residential-painting/">Residential painting</a></li><li><a href="/services/finishes-and-surface-care/">Finishes &amp; surface care</a></li><li><a href="/services/interiors-and-flooring/">Interiors &amp; flooring</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="/services/residential-painting/">Residential painting</a></li><li><a href="/services/commercial-painting/">Commercial painting</a></li><li><a href="/services/finishes-and-surface-care/">Finishes &amp; surface care</a></li><li><a href="/services/interiors-and-flooring/">Interiors &amp; flooring</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/services/">Services</a></li>{'<li><a href="/projects/">Projects</a></li>' if SHOW_PROJECTS else ""}<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="{BACKOFFICE}" rel="nofollow noopener">Team login</a></li></ul></div>
     </div>
     <div class="gh-footer-bottom"><span>&copy; 2026 Grand Hill, LLC. All rights reserved.</span><span class="gh-footer-legal"><a href="/privacy/">Privacy policy</a></span></div>
@@ -301,10 +362,9 @@ def page(path, title, desc, body, current="", transparent=False, noindex=False, 
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="preload" as="style" href="{FONTS_CSS}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{FONTS_CSS}"></noscript>
+<style>{SITE_CSS}</style>
 {extra_head}</head>
 <body class="gh">
 <a class="gh-skip" href="#main">Skip to content</a>
@@ -314,6 +374,7 @@ def page(path, title, desc, body, current="", transparent=False, noindex=False, 
 </body>
 </html>
 '''
+    doc = responsive(doc)
     out = os.path.join(ROOT, path.lstrip("/"))
     if path.endswith("/"):
         out = os.path.join(out, "index.html")
@@ -334,12 +395,12 @@ def page_head(eyebrow, h1, lede):
 # ---------------------------------------------------------------- HOME
 home_hero = f'''<section class="gh-hero gh-inverse gh-on-image" data-hero-carousel aria-label="Painting and finishes inspiration">
   <div class="gh-photo" aria-hidden="true">
-    {''.join(f'<img class="gh-hero-slide{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="/assets/img/hero-{name}.webp" alt="" width="1672" height="941" {"fetchpriority=high" if i == 0 else ""}>' for i, name in enumerate(["exterior", "craft", "interior", "detail"]))}
+    {''.join(f'<img class="gh-hero-slide{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="/assets/img/hero-{name}.webp" alt="" width="1672" height="941" {"fetchpriority=high" if i == 0 else ""}>' for i, name in enumerate(["home", "prep-room", "prep", "interior-home"]))}
     <div class="gh-hero-veil"></div>
   </div>
   <div class="gh-carousel-controls" hidden>
     <div class="gh-carousel-dots" role="group" aria-label="Choose background image">
-      {''.join(f'<button type="button" data-hero-go="{i}" aria-label="Show {label}" aria-pressed="{"true" if i == 0 else "false"}"><span></span></button>' for i, label in enumerate(["building exterior", "painting detail", "commercial interior", "stucco detail"]))}
+      {''.join(f'<button type="button" data-hero-go="{i}" aria-label="Show {label}" aria-pressed="{"true" if i == 0 else "false"}"><span></span></button>' for i, label in enumerate(["Florida home", "living room prepared for painting", "home exterior prepared for painting", "freshly painted living room"]))}
     </div>
     <button class="gh-carousel-pause" type="button" aria-label="Pause slideshow" aria-pressed="false">Pause</button>
   </div>
@@ -349,8 +410,8 @@ home_hero = f'''<section class="gh-hero gh-inverse gh-on-image" data-hero-carous
       <div class="gh-hero-main">
         <div class="gh-hero-body">
           <p class="gh-eyebrow">Precision in every finish.</p>
-          <h1 class="gh-display">Commercial and residential painting in Florida.</h1>
-          <p class="gh-body-lg">Interior and exterior painting and finishes for retail, offices and multifamily properties, and for homes. Planned around your schedule and inspected before handoff.</p>
+          <h1 class="gh-display">Residential and commercial painting in Florida.</h1>
+          <p class="gh-body-lg">Interior and exterior painting for Florida homes, from a single room to the whole exterior, and for commercial properties. Planned around your schedule and inspected before handoff.</p>
           <div class="gh-hero-actions"><a class="gh-btn gh-btn-primary" href="/contact/">Request a quote {ARROW}</a></div>
         </div>
       </div>
@@ -386,9 +447,9 @@ proof_html = f'''<section class="gh-section" aria-labelledby="feat-h"><div class
 
 home_main = f'''<main id="main">
 <section class="gh-section" aria-labelledby="who-h"><div class="gh-container"><div class="gh-two-col">
-  <div><p class="gh-eyebrow">Who we are</p><h2 class="gh-h2" id="who-h" style="margin-top:16px">A finishing partner for commercial and residential work.</h2></div>
+  <div><p class="gh-eyebrow">Who we are</p><h2 class="gh-h2" id="who-h" style="margin-top:16px">A finishing partner for homes and businesses.</h2></div>
   <div class="gh-prose gh-who">
-    <p class="gh-body-lg">Grand Hill is a Florida company focused on painting and finishes for commercial and residential projects. We deliver the work from the first walkthrough to the final handoff, on schedule and inspected, and we answer for every surface.</p>
+    <p class="gh-body-lg">Grand Hill is a Florida company focused on painting and finishes for homes and commercial properties. We deliver the work from the first walkthrough to the final handoff, on schedule and inspected, and we answer for every surface.</p>
     <p>Our team brings an architectural and engineering eye to material and color selection.</p>
     <div class="gh-actions"><a class="gh-link" href="/services/">Our services {ARROW}</a><a class="gh-link gh-link-quiet" href="/about/">About Grand Hill</a></div>
   </div>
@@ -397,12 +458,12 @@ home_main = f'''<main id="main">
 <section class="gh-section gh-section-alt" aria-labelledby="svc-h"><div class="gh-container">
   <div class="gh-section-head"><p class="gh-eyebrow">Services</p><h2 class="gh-h2" id="svc-h">Painting and finishes for every project.</h2></div>
   <div class="gh-cards-4">
-    <article class="gh-service">{card_photo(_AUD_BY_PATH_["/services/commercial-painting/"])}<h3 class="gh-h4">Commercial painting</h3>
-      <p>{_AUD_BY_PATH_["/services/commercial-painting/"]["card_blurb"]}</p>
-      <a class="gh-link" href="/services/commercial-painting/">Commercial painting {ARROW}</a></article>
     <article class="gh-service">{card_photo(_AUD_BY_PATH_["/services/residential-painting/"])}<h3 class="gh-h4">Residential painting</h3>
       <p>{_AUD_BY_PATH_["/services/residential-painting/"]["card_blurb"]}</p>
       <a class="gh-link" href="/services/residential-painting/">Residential painting {ARROW}</a></article>
+    <article class="gh-service">{card_photo(_AUD_BY_PATH_["/services/commercial-painting/"])}<h3 class="gh-h4">Commercial painting</h3>
+      <p>{_AUD_BY_PATH_["/services/commercial-painting/"]["card_blurb"]}</p>
+      <a class="gh-link" href="/services/commercial-painting/">Commercial painting {ARROW}</a></article>
     <article class="gh-service">{svc_photo("finishes", *SVC_PHOTOS["finishes"])}<h3 class="gh-h4">Finishes &amp; surface care</h3>
       <p>{_SVC_BY_PATH["/services/finishes-and-surface-care/"]["card_blurb"]}</p>
       <a class="gh-link" href="/services/finishes-and-surface-care/">Finishes {ARROW}</a></article>
@@ -416,21 +477,20 @@ home_main = f'''<main id="main">
   <div class="gh-section-head"><p class="gh-eyebrow">Why Grand Hill</p><h2 class="gh-h2" id="why-h">Why work with Grand Hill.</h2></div>
   <ul class="gh-why">
     <li><svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><h3>One point of contact</h3><p>One team from the first walkthrough to the final handoff, so you always know who answers for the work.</p></li>
-    <li><svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><h3>Planned around your operations</h3><p>Work is sequenced around opening hours, tenants and residents, so the space keeps working.</p></li>
+    <li><svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><h3>Planned around your schedule</h3><p>Work is sequenced around your family, your tenants or your opening hours, so your home or business keeps working.</p></li>
     <li><svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><h3>Built for Florida</h3><p>Preparation and coatings are chosen for Florida's sun, humidity and rain, so finishes last.</p></li>
-    <li><svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Consistent across locations</h3><p>The same standard on every site, whether it is a single home or a roll-out across several stores.</p></li>
+    <li><svg class="gh-icon gh-why-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Your space, protected</h3><p>Floors, furniture and fixtures are covered before work starts, and each area is cleaned before the final walkthrough.</p></li>
   </ul>
 </div></section>
 
 <section class="gh-section gh-section-alt" aria-labelledby="feat-h"><div class="gh-container">
-  <div class="gh-section-head"><p class="gh-eyebrow">Recent work</p><h2 class="gh-h2" id="feat-h">Finished to one standard.</h2></div>
   <div class="gh-featured">
-    <a href="/services/commercial-painting/" class="gh-project" aria-label="Commercial painting"><div class="gh-photo"><img class="gh-photo-img" src="/assets/img/projects/commercial-01.webp" alt="Commercial building with a tile roof, arched entrance and pale green and cream stucco" width="680" height="510" loading="lazy" decoding="async"></div></a>
-    <div>
-      <p class="gh-label">Florida &middot; Commercial</p>
-      <h3 class="gh-h3">Commercial exteriors that hold up.</h3>
-      <p>Retail, offices and multifamily properties need a consistent finish that stands up to Florida sun and rain. We plan the work around your operations and inspect every area before handoff.</p>
-      <div class="gh-actions"><a class="gh-btn gh-btn-primary" href="/services/commercial-painting/">Commercial painting {ARROW}</a><a class="gh-btn gh-btn-secondary" href="/services/residential-painting/">Residential painting</a></div>
+    <a href="/services/residential-painting/" class="gh-project" aria-label="Residential painting"><div class="gh-photo"><img class="gh-photo-img" src="/assets/img/projects/residential-arcos.webp" alt="Peach stucco home with arched windows, a tile roof and an arched entry" width="1200" height="900" loading="lazy" decoding="async"></div></a>
+    <div class="gh-featured-copy">
+      <p class="gh-eyebrow">Recent work</p><h2 class="gh-h2" id="feat-h">Finished to one standard.</h2>
+      <h3 class="gh-h3">Home exteriors that hold up.</h3>
+      <p>Florida homes need a finish that stands up to sun, humidity and rain. We walk the property with you, write down the scope and colors, and inspect every surface before handoff.</p>
+      <div class="gh-actions"><a class="gh-btn gh-btn-primary" href="/services/residential-painting/">Residential painting {ARROW}</a><a class="gh-btn gh-btn-secondary" href="/services/commercial-painting/">Commercial painting</a></div>
     </div>
   </div>
 </div></section>
@@ -443,14 +503,14 @@ home_main = f'''<main id="main">
 HOME_SCHEMA = {"@context":"https://schema.org","@graph":[
   {"@type":["HousePainter","LocalBusiness"],"@id":SITE+"/#business","name":"Grand Hill","legalName":"Grand Hill, LLC","url":SITE+"/",
    "logo":SITE+"/assets/logo/grand-hill-logo-primary.svg","image":SITE+OG,
-   "description":"Painting and finishes for commercial and residential projects across Florida.",
+   "description":"Painting, finishes and flooring for residential and commercial projects across Florida.",
    "slogan":"Precision in every finish.","sameAs":[u for u in (INSTAGRAM, FACEBOOK) if u],"areaServed":{"@type":"State","name":"Florida"},
-   "knowsAbout":["Commercial painting","Residential painting","Exterior painting","Interior painting","Stucco","EIFS","Pressure washing","Protective coatings","Wallcoverings","Commercial flooring"]},
+   "knowsAbout":["Residential painting","Commercial painting","Exterior painting","Interior painting","Stucco","EIFS","Pressure washing","Protective coatings","Wallcoverings","Flooring"]},
   {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Grand Hill","publisher":{"@id":SITE+"/#business"},"inLanguage":"en-US"}]}
-HOME_HEAD = ('<link rel="preload" as="image" href="/assets/img/hero-exterior.webp" fetchpriority="high">\n'
+HOME_HEAD = ('<link rel="preload" as="image" href="/assets/img/hero-home.webp" fetchpriority="high">\n'
              '<script type="application/ld+json">' + json.dumps(HOME_SCHEMA, separators=(",",":")) + '</script>\n')
-page("/", "Commercial & Residential Painting in Florida | Grand Hill",
-     "Commercial and residential painting and finishes across Florida, for retail, offices, multifamily and homes. Planned around your schedule, inspected before handoff.",
+page("/", "Residential & Commercial Painting in Florida | Grand Hill",
+     "Residential and commercial painting across Florida, for homes, condos, HOAs and businesses. Planned around your schedule, inspected before handoff.",
      (home_hero + home_main,), transparent=True,
      extra_head=HOME_HEAD)
 
@@ -464,8 +524,8 @@ DETAILS = {
     ("Wallcoverings", "Installed to specification, with seams and edges checked before handoff."),
   ],
   "interiors-and-flooring": [
-    ("Commercial flooring", "VCT, LVP, carpet tile, ceramic tile and welded-seam sheet vinyl, installed and repaired."),
-    ("Interior wall and fixture repairs", "Patching, refinishing and repair of walls and fixtures, ready for reopening."),
+    ("Flooring", "LVP, ceramic tile, carpet tile, VCT and welded-seam sheet vinyl, installed and repaired in homes and commercial spaces."),
+    ("Interior wall and fixture repairs", "Patching, refinishing and repair of walls and fixtures, ready to use again."),
     ("Cashwrap and fixture installation", "Counters, shelving and display fixtures installed and secured to plan."),
     ("Fixture and component roll-outs", "Repeatable installs across multiple stores, scheduled and reported by location."),
   ],
@@ -482,8 +542,10 @@ rows = "".join(f'''
     <article class="gh-service">{card_photo(x)}<h2 class="gh-h4">{x["name"].replace("&","&amp;")}</h2>
       <p>{x["card_blurb"]}</p>
       <a class="gh-link" href="{x["path"]}">View service {ARROW}</a></article>''' for i, x in enumerate(ALL))
+# On a phone the first card's photo is on screen at load, so it must not wait for lazy loading.
+rows = rows.replace('loading="lazy" decoding="async"', 'fetchpriority="high" decoding="async"', 1)
 services_body = f'''<main id="main" class="gh-services-landing">
-<section class="gh-band gh-inverse gh-on-image" style="--band-img:url(/assets/img/services-bg.svg)"><div class="gh-container"><p class="gh-eyebrow">Services</p><h1 class="gh-h1">Painting and finishes.</h1><p class="gh-body-lg">Commercial and residential painting, finishes and flooring. One quality standard.</p></div></section>
+<section class="gh-band gh-inverse gh-on-image" style="--band-img:url(/assets/img/services-bg.svg)"><div class="gh-container"><p class="gh-eyebrow">Services</p><h1 class="gh-h1">Painting and finishes.</h1><p class="gh-body-lg">Residential and commercial painting, finishes and flooring. One quality standard.</p></div></section>
 <section class="gh-section gh-section-alt"><div class="gh-container">
   <div class="gh-cards-4">{rows}
   </div>
@@ -493,7 +555,7 @@ services_body = f'''<main id="main" class="gh-services-landing">
   <ol class="gh-steps">
     <li><h3>{ico('clipboard','gh-ico gh-ico-inline')}Scope</h3><p>We walk the site, confirm surfaces, substrates and finish specifications, and note access constraints.</p></li>
     <li><h3>{ico('doc','gh-ico gh-ico-inline')}Estimate</h3><p>A clear written estimate with scope, exclusions and schedule. No surprises in the numbers.</p></li>
-    <li><h3>{ico('roller','gh-ico gh-ico-inline')}Execute</h3><p>The work follows a schedule built around the building and its occupants.</p></li>
+    <li><h3>{ico('roller','gh-ico gh-ico-inline')}Execute</h3><p>The work follows a schedule built around your home or business and the people in it.</p></li>
     <li><h3>{ico('search','gh-ico gh-ico-inline')}Inspect</h3><p>We inspect against the specification, correct anything that falls short and hand off.</p></li>
   </ol>
 </div></section>
@@ -503,7 +565,7 @@ services_body = f'''<main id="main" class="gh-services-landing">
 SVC_SCHEMA = {"@context":"https://schema.org","@type":"ItemList","name":"Grand Hill services","itemListElement":[
     {"@type":"ListItem","position":i+1,"name":x["name"].replace("&","and"),"url":SITE+x["path"]} for i,x in enumerate(ALL)]}
 SVC_HEAD = '<script type="application/ld+json">' + json.dumps(SVC_SCHEMA, separators=(",",":")) + '</script>\n'
-page("/services/", "Painting, Finishes & Flooring Services | Grand Hill", "Commercial and residential painting; stucco, EIFS, pressure washing and coatings; and flooring and interior repairs across Florida.", services_body, current="/services/", extra_head=SVC_HEAD)
+page("/services/", "Painting, Finishes & Flooring Services | Grand Hill", "Residential and commercial painting; stucco, EIFS, pressure washing and coatings; and flooring and interior repairs across Florida.", services_body, current="/services/", extra_head=SVC_HEAD)
 
 # Detail pages
 for x in SERVICES:
@@ -567,6 +629,16 @@ for a in AUDIENCES:
 '''
     steps_cls = "gh-section" if work else "gh-section gh-section-alt"
     rel_cls = "gh-section gh-section-alt" if work else "gh-section"
+    faq = a.get("faq")
+    faq_html = ""
+    if faq:   # frequently asked questions, between the process and the related services
+        faq_cls, rel_cls = rel_cls, steps_cls
+        items = "".join(f'<details class="gh-faq-item"><summary>{q}</summary><p>{ans}</p></details>' for q, ans in faq)
+        faq_html = f'''<section class="{faq_cls}" aria-labelledby="faq-h"><div class="gh-container"><div class="gh-two-col">
+  <div><p class="gh-eyebrow">Questions</p><h2 class="gh-h2" id="faq-h" style="margin-top:16px">Common questions.</h2></div>
+  <div class="gh-faq">{items}</div>
+</div></div></section>
+'''
     rel = f'<a class="gh-link" href="{a["sibling"]}">{_AUD_BY_PATH[a["sibling"]]["name"]} {ARROW}</a>'
     rel += "".join(f'<a class="gh-link" href="{p}">{_SVC_BY_PATH[p]["name"].replace("&","&amp;")} {ARROW}</a>' for p in a["related"])
     rel += f'<a class="gh-link" href="/services/">All services {ARROW}</a>'
@@ -606,9 +678,9 @@ for a in AUDIENCES:
 </div></section>
 {work_html}<section class="{steps_cls}" aria-labelledby="steps-h"><div class="gh-container">
   <div class="gh-section-head"><p class="gh-eyebrow">Our process</p><h2 class="gh-h2" id="steps-h">{a["steps_h"]}</h2></div>
-  <ol class="gh-method gh-method-plain is-4" aria-label="{a["steps_h"]}">{steps}</ol>
+  <ol class="gh-method gh-method-plain gh-timeline is-4" aria-label="{a["steps_h"]}">{steps}</ol>
 </div></section>
-{more_services(a["path"], rel_cls)}
+{faq_html}{more_services(a["path"], rel_cls)}
 </main>
 {quote_band()}'''
     cat = {"@type":"OfferCatalog","name":a["name"]+" services","itemListElement":[
@@ -616,11 +688,14 @@ for a in AUDIENCES:
     ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Service","name":a["stype"],"serviceType":a["stype"],
         "url":SITE+a["path"],"description":a["desc"],"provider":{"@id":SITE+"/#business"},"areaServed":{"@type":"State","name":"Florida"},
         "audience":{"@type":"Audience","audienceType":a["audience"]},"hasOfferCatalog":cat}, separators=(",",":")) + '</script>\n'
+    if faq:
+        ld += '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+            {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":ans}} for q, ans in faq]}, separators=(",",":")) + '</script>\n'
     page(a["path"], a["title"], a["desc"], (body,), current="/services/", transparent=True, extra_head=ld)
 
 # ---------------------------------------------------------------- PROJECTS
 projects_body = f'''<main id="main">
-{page_head("Projects", "Selected work.", "Commercial and residential projects, and the finishes that define them.")}
+{page_head("Projects", "Selected work.", "Residential and commercial projects, and the finishes that define them.")}
 <section class="gh-section gh-section-alt" style="padding-top:64px"><div class="gh-container">
   <div class="gh-projects-grid">
     <a class="gh-project" href="/projects/sample-project/" data-placeholder="project-card">
@@ -633,7 +708,7 @@ projects_body = f'''<main id="main">
 </main>
 {quote_band()}'''
 if SHOW_PROJECTS:
-    page("/projects/", "Painting & Finishes Projects in Florida | Grand Hill", "Selected commercial and residential painting and finishes projects completed by Grand Hill across Florida.", projects_body, current="/projects/")
+    page("/projects/", "Painting & Finishes Projects in Florida | Grand Hill", "Selected residential and commercial painting and finishes projects completed by Grand Hill across Florida.", projects_body, current="/projects/")
 
 project_detail = f'''<main id="main">
 <section class="gh-page-head"><div class="gh-container">
@@ -675,7 +750,7 @@ about_body = f'''<main id="main" class="gh-about">
 
 <section class="gh-section gh-section-alt" aria-labelledby="how-h"><div class="gh-container">
   <div class="gh-two-col gh-how">
-    <figure class="gh-how-photo"><img src="/assets/img/projects/residential-04.webp" alt="Open living room with vaulted ceiling, skylights and freshly painted walls" width="800" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="gh-how-photo"><img src="/assets/img/projects/residential-sala-2.webp" alt="Living room with a vaulted ceiling, skylights and a ceiling fan, freshly painted in white" width="1200" height="900" loading="lazy" decoding="async"></figure>
     <div class="gh-prose">{title_block('clipboard','How we work','From walkthrough to handoff.','how-h')}
     <p class="gh-body-lg">Every project is planned, directed and inspected by Grand Hill, from the first walkthrough to the final handoff. We answer for the result.</p>
     <p>You have one point of contact throughout. Scope, finishes and schedule are confirmed in writing before work begins.</p>
@@ -684,7 +759,7 @@ about_body = f'''<main id="main" class="gh-about">
   <ol class="gh-steps">
     <li><h3>{ico('ruler','gh-ico gh-ico-inline')}Scope</h3><p>We walk the site, confirm surfaces, substrates and finish specifications, and note access constraints.</p></li>
     <li><h3>{ico('doc','gh-ico gh-ico-inline')}Estimate</h3><p>A clear written estimate with scope, exclusions and schedule. No surprises in the numbers.</p></li>
-    <li><h3>{ico('roller','gh-ico gh-ico-inline')}Execute</h3><p>The work follows a schedule built around the building and its occupants.</p></li>
+    <li><h3>{ico('roller','gh-ico gh-ico-inline')}Execute</h3><p>The work follows a schedule built around your home or business and the people in it.</p></li>
     <li><h3>{ico('search','gh-ico gh-ico-inline')}Inspect</h3><p>We inspect against the specification, correct anything that falls short and hand off.</p></li>
   </ol>
 </div></section>
@@ -702,7 +777,7 @@ about_body = f'''<main id="main" class="gh-about">
 <section class="gh-section gh-section-alt" aria-labelledby="area-h"><div class="gh-container"><div class="gh-two-col gh-area">
   <div class="gh-prose">
     {title_block('pin','Service area','All of Florida.','area-h')}
-    <p class="gh-body-lg">We are based in Central Florida and take on commercial and residential projects across the state.</p>
+    <p class="gh-body-lg">We are based in Central Florida and take on residential and commercial projects across the state.</p>
     <ul class="gh-regions" aria-label="Regions we serve"><li class="is-base">Central Florida <span>our base</span></li><li>North Florida</li><li>Panhandle</li><li>Tampa Bay</li><li>Southwest Florida</li><li>South Florida</li></ul>
     <p>Not sure whether your project is in range? <a href="/contact/" style="color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:2px">Ask us.</a></p>
   </div>
@@ -738,7 +813,7 @@ contact_body = f'''<main id="main">
       {field("email", "Email", "email", req=True, autocomplete="email")}
       {field("phone", "Phone (optional)", "tel", autocomplete="tel")}
       <div class="gh-field"><label class="gh-field-label" for="service">Service <span class="req" aria-hidden="true">*</span></label>
-        <select class="gh-select" id="service" name="service" required><option value="">Select a service</option><option>Commercial painting</option><option>Residential painting</option><option>Finishes and surface care</option><option>Interiors and flooring</option><option>Other</option><option>Not sure yet</option></select></div>
+        <select class="gh-select" id="service" name="service" required><option value="">Select a service</option><option>Residential painting</option><option>Commercial painting</option><option>Finishes and surface care</option><option>Interiors and flooring</option><option>Other</option><option>Not sure yet</option></select></div>
       {field("location", "Project city", req=True, span2=True, autocomplete="address-level2", placeholder="City, Florida")}
       <div class="gh-field gh-span-2"><label class="gh-field-label" for="details">Project details <span class="req" aria-hidden="true">*</span></label>
         <textarea class="gh-textarea" id="details" name="details" required placeholder="Company (if any), what needs to be done, approximate size and timeline."></textarea>
@@ -748,7 +823,7 @@ contact_body = f'''<main id="main">
     <div id="form-success" class="gh-form-success" role="status" tabindex="-1" hidden>{CHECK}<div><strong>Request received.</strong><p>Thank you. We will respond within one business day.</p></div></div>
   </div>
   <aside class="gh-contact-side" aria-label="Contact details">
-    <div class="gh-side-photo"><img src="/assets/img/projects/residential-01.webp" alt="Two-story gray stucco home with dark shutters and landscaped grounds" width="800" height="450" loading="lazy" decoding="async"></div>
+    <div class="gh-side-photo"><img src="/assets/img/contact-walkthrough.webp" alt="Clipboard and tape measure on a porch ledge overlooking a front lawn" width="800" height="450" loading="lazy" decoding="async"></div>
     <h2 class="gh-h4">What happens next</h2>
     <ol class="gh-next">
       <li><strong>We review your request.</strong> You hear from us within one business day.</li>
