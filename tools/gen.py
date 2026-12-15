@@ -313,7 +313,7 @@ def footer():
       <div><h4>Services</h4><ul><li><a href="/services/residential-painting/">Residential painting</a></li><li><a href="/services/commercial-painting/">Commercial painting</a></li><li><a href="/services/finishes-and-surface-care/">Finishes &amp; surface care</a></li><li><a href="/services/interiors-and-flooring/">Interiors &amp; flooring</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/services/">Services</a></li>{'<li><a href="/projects/">Projects</a></li>' if SHOW_PROJECTS else ""}<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="{BACKOFFICE}" rel="nofollow noopener">Team login</a></li></ul></div>
     </div>
-    <div class="gh-footer-bottom"><span>&copy; 2026 Grand Hill, LLC. All rights reserved.</span><span class="gh-footer-legal"><a href="/privacy/">Privacy policy</a></span></div>
+    <div class="gh-footer-bottom"><span>&copy; 2026 Grand Hill, LLC. All rights reserved.</span><span class="gh-footer-legal"><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms</a></span></div>
   </div>
 </footer>'''
 
@@ -801,6 +801,16 @@ about_body = f'''<main id="main" class="gh-about">
 page("/about/", "About Grand Hill | Florida Painting & Finishes Contractor", "Meet the team behind Grand Hill, a Florida painting and finishes contractor. See how we work from walkthrough to handoff and where we serve.", about_body, current="/about/")
 
 # ---------------------------------------------------------------- CONTACT
+# SMS consent for the Twilio (A2P 10DLC) customer-care campaign. The wording is fixed by the
+# campaign registration: change it only together with the registration. The plain text is sent
+# with each submission (sms_consent_text) so every record shows exactly what the person agreed to.
+SMS_CONSENT_TEXT = ("I agree to receive text messages from Grand Hill about my project, such as scheduling, reminders "
+    "and status updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP "
+    "for help. Consent is not a condition of any purchase. See our Privacy Policy and Terms.")
+SMS_CONSENT_HTML = SMS_CONSENT_TEXT.replace("Privacy Policy",
+    '<a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>').replace("and Terms.",
+    'and <a href="/terms/" target="_blank" rel="noopener">Terms</a>.')
+
 def field(id_, label, kind="text", req=False, span2=False, autocomplete="", placeholder=""):
     r = ' <span class="req" aria-hidden="true">*</span>' if req else ""
     reqa = " required" if req else ""
@@ -820,13 +830,16 @@ contact_body = f'''<main id="main">
       <p class="gh-hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       {field("name", "Name", req=True, autocomplete="name")}
       {field("email", "Email", "email", req=True, autocomplete="email")}
-      {field("phone", "Phone (optional)", "tel", autocomplete="tel")}
+      {field("phone", "Mobile phone (optional)", "tel", autocomplete="tel")}
       <div class="gh-field"><label class="gh-field-label" for="service">Service <span class="req" aria-hidden="true">*</span></label>
         <select class="gh-select" id="service" name="service" required><option value="">Select a service</option><option>Residential painting</option><option>Commercial painting</option><option>Finishes and surface care</option><option>Interiors and flooring</option><option>Other</option><option>Not sure yet</option></select></div>
       {field("location", "Project city", req=True, span2=True, autocomplete="address-level2", placeholder="City, Florida")}
       <div class="gh-field gh-span-2"><label class="gh-field-label" for="details">Project details <span class="req" aria-hidden="true">*</span></label>
         <textarea class="gh-textarea" id="details" name="details" required placeholder="Company (if any), what needs to be done, approximate size and timeline."></textarea>
         <p class="gh-help">Plans or specifications help, but are not needed to start.</p></div>
+      <div class="gh-field gh-span-2 gh-sms-consent"><label class="gh-consent" for="sms_consent"><input type="checkbox" id="sms_consent" name="sms_consent" value="yes"><span>{SMS_CONSENT_HTML}</span></label>
+        <input type="hidden" name="sms_consent_at" value="">
+        <input type="hidden" name="sms_consent_text" value="{SMS_CONSENT_TEXT}"></div>
       <div class="gh-span-2"><button class="gh-btn gh-btn-primary" type="submit">Send request {ARROW}</button><div id="form-status" class="gh-form-status" aria-live="polite"></div></div>
     </form>
     <div id="form-success" class="gh-form-success" role="status" tabindex="-1" hidden>{CHECK}<div><strong>Request received.</strong><p>Thank you. We will respond within one business day.</p></div></div>
@@ -874,14 +887,17 @@ page("/404.html", "Page not found | Grand Hill", "Page not found.", nf, noindex=
 
 
 # ---------------------------------------------------------------- PRIVACY
+LEGAL_UPDATED = "December 15, 2026"         # "Last updated" date on /privacy/ and /terms/
+ADDRESS = "8430 Kelsall Dr, Orlando, FL 32832"   # mailing address shown on /privacy/ and /terms/
 privacy = f'''<main id="main">
-{page_head("Legal", "Privacy policy.", "How Grand Hill, LLC handles the information you share with us. Effective November 29, 2026.")}
+{page_head("Legal", "Privacy policy.", "How Grand Hill, LLC handles the information you share with us. Last updated " + LEGAL_UPDATED + ".")}
 <section class="gh-section"><div class="gh-container"><div class="gh-prose gh-legal-doc">
 <h2 class="gh-h3">Who we are</h2>
-<p>This website is operated by Grand Hill, LLC ("Grand Hill", "we", "us"), a Florida company. You can reach us at <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>This website is operated by Grand Hill, LLC ("Grand Hill", "we", "us"), a Florida company based in the Orlando area. You can reach us at <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>{(" or " + PHONE) if PHONE else ""}, or by mail at {ADDRESS}.</p>
 
 <h2 class="gh-h3">What we collect</h2>
-<p><strong>Information you send us.</strong> When you request a quote, we receive your name, email address, project city, the service you are asking about, your project details, and your phone number if you choose to give it. We use it to respond to your request, prepare an estimate and manage the project if you hire us.</p>
+<p><strong>Information you send us.</strong> When you request a quote, we receive your name, email address, project city, the service you are asking about, your project details, and your mobile phone number if you choose to give it. We use it to respond to your request, prepare an estimate and manage the project if you hire us.</p>
+<p><strong>Text message consent.</strong> If you tick the text message box on our quote form, we also record that you agreed, the date and time you agreed, and the exact consent wording you saw. We keep this record to show that you asked to receive texts from us.</p>
 <p><strong>Mailing list.</strong> If you sign up on one of our business card pages, we receive your name, email address, company if you give it, and which page you signed up from. We use it only to send occasional emails about our projects and availability, and only if you checked the consent box. Every email lets you unsubscribe, and you can also ask us to remove you by emailing <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <p><strong>Information collected automatically.</strong> We use Google Analytics to understand how the site is used. It records things like the pages you visit, approximate location (city level), device and browser type, and how you arrived at the site. It uses cookies or similar technologies to do this. We do not use it to identify you personally.</p>
 <p><strong>Technical logs.</strong> Our hosting provider keeps standard server logs, such as IP address and request time, for security and reliability.</p>
@@ -890,14 +906,21 @@ privacy = f'''<main id="main">
 <p>When you send a message to the Grand Hill Facebook Page (Messenger) or to @grandhillcorp on Instagram, Meta shares with us your message, the time it was sent, the type of any attachment (for example, an image), and the name and username shown on your profile. We store this in our internal customer management system so our team can follow up on your request, prepare an estimate and keep a record of the conversation. Our replies to you are stored with it, together with the name of the team member who sent them. Only Grand Hill staff can see this information. We do not use your messages for advertising, and we do not sell them or share them with anyone else.</p>
 <p><strong>Deleting your data.</strong> To have us delete the messages and profile information we received from Facebook or Instagram, send a message saying "delete my data" to our Facebook Page or Instagram account, or email <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a> with your name and the account you wrote from. We will delete it from our systems within 30 days and confirm through the same channel. Your messages also remain in your own Messenger or Instagram inbox, which Meta controls.</p>
 
+<h2 class="gh-h3" id="sms">Text messages</h2>
+<p>If you agree to receive text messages, we use your mobile number only to send customer care messages about your project, such as scheduling, appointment reminders, project status updates and answers to your questions. We do not send marketing texts. Message frequency varies. Message and data rates may apply. Reply STOP to any message to opt out, or HELP for help. Giving consent is not a condition of any purchase. Our text messages are sent through Twilio, which processes your number and messages only to deliver them for us. See the text messaging section of our <a class="gh-link" href="/terms/#sms">Terms</a> for details.</p>
+<p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.</p>
+
 <h2 class="gh-h3">How we use it</h2>
 <p>We use the information to answer your inquiry, provide estimates and services, operate and improve the website, keep it secure, and meet legal and accounting obligations. We do not sell your personal information, and we do not use it for advertising profiles.</p>
 
 <h2 class="gh-h3">Who we share it with</h2>
-<p>We share information only with service providers that help us run the site and handle your request, such as website hosting and form processing (Netlify), our customer records database (Supabase), analytics (Google), email, and Meta, which delivers the messages you send us on Facebook or Instagram and our replies. We may also share what is needed to carry out your project, and where required by law. These providers may only use the information for the services they perform for us.</p>
+<p>We share information only with service providers that help us run the site and handle your request, such as website hosting and form processing (Netlify), our customer records database (Supabase), text message delivery (Twilio), analytics (Google), email, and Meta, which delivers the messages you send us on Facebook or Instagram and our replies. We may also share what is needed to carry out your project, and where required by law. These providers may only use the information for the services they perform for us.</p>
 
 <h2 class="gh-h3">Cookies and analytics choices</h2>
 <p>You can block or delete cookies in your browser settings, and you can opt out of Google Analytics with the <a class="gh-link" href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. The site works the same way if you do.</p>
+
+<h2 class="gh-h3">How we store it</h2>
+<p>Quote requests, consent records and project information are stored with the service providers listed above, in their secure, access-controlled systems, and in our internal customer management system. Only Grand Hill staff who need the information to serve you can access it.</p>
 
 <h2 class="gh-h3">How long we keep it</h2>
 <p>We keep quote requests and project records for as long as needed to respond to you, complete any work and meet business and legal requirements, and then delete or anonymize them. Analytics data is kept for the period set in our Google Analytics account.</p>
@@ -915,13 +938,57 @@ privacy = f'''<main id="main">
 <p>Our pages link to other sites, such as Instagram and Facebook. Their privacy practices are their own, and this policy does not cover them.</p>
 
 <h2 class="gh-h3">Changes to this policy</h2>
-<p>If we change this policy, we will post the new version on this page and update the effective date above.</p>
+<p>If we change this policy, we will post the new version on this page and update the date above.</p>
 
 <h2 class="gh-h3">Contact</h2>
-<p>Questions about this policy? Email <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Questions about this policy? Email <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>{(", call " + PHONE) if PHONE else ""} or write to Grand Hill, LLC, {ADDRESS}.</p>
 </div></div></section>
 </main>'''
 page("/privacy/", "Privacy Policy | Grand Hill", "How Grand Hill, LLC collects, uses and protects the information you share through this website.", privacy)
+
+# ---------------------------------------------------------------- TERMS
+terms = f'''<main id="main">
+{page_head("Legal", "Terms.", "The terms that apply when you use this website or our text messages. Last updated " + LEGAL_UPDATED + ".")}
+<section class="gh-section"><div class="gh-container"><div class="gh-prose gh-legal-doc">
+<h2 class="gh-h3">About these terms</h2>
+<p>These terms apply to grandhillcorp.com and to the text messages described below. They are offered by Grand Hill, LLC ("Grand Hill", "we", "us"), a Florida company based in the Orlando area. By using the site or agreeing to receive our text messages, you accept these terms. Our <a class="gh-link" href="/privacy/">Privacy policy</a> explains how we handle your information.</p>
+
+<h2 class="gh-h3">Quotes and project work</h2>
+<p>Requesting a quote through this site does not create a contract. Estimates are based on the information available at the time and are confirmed after a site walkthrough. Any project is governed by the written estimate or agreement we sign with you, which takes precedence over this website.</p>
+
+<h2 class="gh-h3" id="sms">Text messaging program</h2>
+<p><strong>Program description.</strong> Grand Hill sends customer care text messages to people who agree to receive them, for example by ticking the text message box on our quote form. Messages are about your project: scheduling, appointment reminders, project status updates and answers to your questions. We do not send marketing texts.</p>
+<p><strong>Message frequency.</strong> Message frequency varies with the stage of your project.</p>
+<p><strong>Costs.</strong> Message and data rates may apply, according to your mobile plan.</p>
+<p><strong>Opting out.</strong> Reply STOP to any message to stop receiving texts. We will send one message confirming that you have been unsubscribed, and then no more texts unless you opt in again. You can also opt out by emailing <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p><strong>Help.</strong> Reply HELP to any message for help, or contact us at <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>{(" or " + PHONE) if PHONE else ""}.</p>
+<p><strong>Consent.</strong> Agreeing to receive text messages is not a condition of any purchase.</p>
+<p><strong>Carriers.</strong> Mobile carriers are not liable for delayed or undelivered messages.</p>
+<p><strong>Privacy.</strong> No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. See our <a class="gh-link" href="/privacy/#sms">Privacy policy</a>.</p>
+
+<h2 class="gh-h3">Using this website</h2>
+<p>You may use this site to learn about our services and contact us. Please do not misuse it, for example by sending spam through our forms or trying to interfere with how it works.</p>
+
+<h2 class="gh-h3">Content</h2>
+<p>The text, design and logo on this site belong to Grand Hill, LLC. Photos and illustrations show the kind of work and settings we serve and may not depict a specific Grand Hill project. You may not copy or reuse site content for commercial purposes without our permission.</p>
+
+<h2 class="gh-h3">No warranties on site content</h2>
+<p>We keep the site accurate and up to date, but it is provided "as is" for general information. Service availability, timelines and pricing are confirmed only in a written estimate.</p>
+
+<h2 class="gh-h3">Limitation of liability</h2>
+<p>To the extent allowed by law, Grand Hill is not liable for indirect or consequential damages arising from use of this website or our text messages. This does not limit any rights you have under a signed project agreement.</p>
+
+<h2 class="gh-h3">Governing law</h2>
+<p>These terms are governed by the laws of the State of Florida.</p>
+
+<h2 class="gh-h3">Changes</h2>
+<p>We may update these terms. The new version will be posted on this page with a new date.</p>
+
+<h2 class="gh-h3">Contact</h2>
+<p>Grand Hill, LLC, {ADDRESS}. Email <a class="gh-link" href="mailto:{EMAIL}">{EMAIL}</a>{(" or call " + PHONE) if PHONE else ""}.</p>
+</div></div></section>
+</main>'''
+page("/terms/", "Terms | Grand Hill", "Terms of use for grandhillcorp.com and the Grand Hill customer care text messaging program.", terms)
 
 # ---------------------------------------------------------------- BUSINESS CARDS (/card/<slug>, noindex, not in sitemap)
 # People and the shared main line live in tools/cards.json. QR codes: tools/make-qr.py.
@@ -1105,7 +1172,7 @@ def card_page(p, main_line):
     </form>
     <div id="subscribed" class="gh-form-success gh-card-done" role="status" tabindex="-1">{CHECK}<div><strong>You are on the list.</strong><p>Thank you. We'll be in touch.</p></div></div>
   </section>
-  <footer class="gh-card-foot"><a href="{_utm("/", slug)}">grandhillcorp.com</a><span>Serving Florida</span><span>Grand Hill, LLC</span></footer>
+  <footer class="gh-card-foot"><a href="{_utm("/", slug)}">grandhillcorp.com</a><span>Serving Florida</span><span>Grand Hill, LLC</span><a href="{_utm("/privacy/", slug)}">Privacy policy</a><a href="{_utm("/terms/", slug)}">Terms</a></footer>
 </main>
 <script>{CARD_JS}</script>
 </body>
@@ -1121,7 +1188,7 @@ for _p in CARDS["people"]:
     card_page(_p, CARDS.get("main_line", "").strip())
 
 # ---------------------------------------------------------------- robots + sitemap
-urls = ["/", "/services/"] + [x["path"] for x in ALL] + (["/projects/"] if SHOW_PROJECTS else []) + ["/about/", "/contact/", "/privacy/"]
+urls = ["/", "/services/"] + [x["path"] for x in ALL] + (["/projects/"] if SHOW_PROJECTS else []) + ["/about/", "/contact/", "/privacy/", "/terms/"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")

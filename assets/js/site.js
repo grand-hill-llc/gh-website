@@ -73,14 +73,20 @@
     if (field.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { setError(field, 'Enter a valid email address.'); return false; }
     setError(field, ''); return true;
   }
-  var fields = Array.prototype.slice.call(form.querySelectorAll('input:not([type=hidden]):not(.gh-hp input), select, textarea')).filter(function (f) { return !f.closest('.gh-hp'); });
+  var fields = Array.prototype.slice.call(form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not(.gh-hp input), select, textarea')).filter(function (f) { return !f.closest('.gh-hp'); });
+  var sms = document.getElementById('sms_consent');
+  var phone = document.getElementById('phone');
   fields.forEach(function (f) { f.addEventListener('input', function () { if (f.closest('.gh-field').classList.contains('is-error') && f.value.trim()) setError(f, ''); }); });
   fields.forEach(function (f) { f.addEventListener('blur', function () { if (f.value || f.closest('.gh-field').classList.contains('is-error')) validate(f); }); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = fields.filter(function (f) { return !validate(f); });
+    /* Texts need a number to go to: if the SMS box is ticked, the mobile phone becomes required. */
+    if (sms && sms.checked && phone && !phone.value.trim()) { setError(phone, 'Add a mobile number to receive text messages, or untick the text message box.'); bad.unshift(phone); }
     if (bad.length) { bad[0].focus(); return; }
+    /* Record of consent: when the box was ticked at submission (UTC, ISO 8601). Empty when not ticked. */
+    if (sms) form.elements.sms_consent_at.value = sms.checked ? new Date().toISOString() : '';
     var submit = form.querySelector('button[type=submit]');
     submit.disabled = true;
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
