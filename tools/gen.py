@@ -5,10 +5,12 @@ import re, os, sys, html, json, datetime, base64
 ROOT = sys.argv[1]
 SITE = "https://grandhillcorp.com"
 EMAIL = "info@grandhillcorp.com"          # TODO: confirm public inbox
-PHONE = None                              # TODO: set the real phone number; it then appears in footer + contact
+PHONE = "(321) 484-4984"                  # main line (Twilio); appears in footer, contact page and schema. None hides it
+PHONE_TEL = ("+1" + re.sub(r"\D", "", PHONE)[-10:]) if PHONE else None
 SHOW_PROJECTS = False                     # set True once there are real projects: adds Projects to menu, footer, sitemap
 INSTAGRAM = "https://www.instagram.com/grandhillcorp/"
 FACEBOOK = "https://www.facebook.com/grandhillcorp/"
+YELP = "https://www.yelp.com/biz/grand-hill-orlando"
 GOOGLE_TAG = "GTM-PP5QMSCD"                 # Google tag / Analytics ID; set to None to remove tracking from every page
 BACKOFFICE = "https://app.grandhillcorp.com"   # "Team login" link in the footer
 SHOW_PROOF = False                        # set True once there is a real featured project and a real, authorized testimonial on the home page
@@ -18,6 +20,8 @@ ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-
 SOC = {
  "instagram": '<svg class="gh-soc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>',
  "facebook": '<svg class="gh-soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.6V11H8v3.4h2.5V21H14v-6.6h2.4l.5-3.4H14V9.1c0-.4.2-.6.6-.6z"/></svg>',
+ "yelp": '<svg class="gh-soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+ "phone": '<svg class="gh-soc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
  "mail": '<svg class="gh-soc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
 }
 ARROW_UR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
@@ -305,7 +309,7 @@ def footer():
     <div class="gh-footer-top">
       <div><a class="gh-footer-logo" href="/" aria-label="Grand Hill, home"><img src="/assets/logo/grand-hill-logo-reversed-transparent.svg" alt="Grand Hill" width="189" height="40"></a>
         <p class="gh-footer-tag">Painting, finishes and flooring for residential and commercial projects across Florida. Direct, accountable and careful with every surface.</p></div>
-      <div><h4>Contact</h4><ul>{("<li>" + PHONE + "</li>") if PHONE else ""}<li><a class="gh-soc-link" href="mailto:{EMAIL}">{SOC["mail"]}{EMAIL}</a></li>{('<li><a class="gh-soc-link" href="' + INSTAGRAM + '" target="_blank" rel="noopener">' + SOC["instagram"] + 'Instagram</a></li>') if INSTAGRAM else ""}{('<li><a class="gh-soc-link" href="' + FACEBOOK + '" target="_blank" rel="noopener">' + SOC["facebook"] + 'Facebook</a></li>') if FACEBOOK else ""}</ul></div>
+      <div><h4>Contact</h4><ul>{('<li><a class="gh-soc-link" href="tel:' + PHONE_TEL + '">' + SOC["phone"] + PHONE + "</a></li>") if PHONE else ""}<li><a class="gh-soc-link" href="mailto:{EMAIL}">{SOC["mail"]}{EMAIL}</a></li>{('<li><a class="gh-soc-link" href="' + INSTAGRAM + '" target="_blank" rel="noopener">' + SOC["instagram"] + 'Instagram</a></li>') if INSTAGRAM else ""}{('<li><a class="gh-soc-link" href="' + FACEBOOK + '" target="_blank" rel="noopener">' + SOC["facebook"] + 'Facebook</a></li>') if FACEBOOK else ""}{('<li><a class="gh-soc-link" href="' + YELP + '" target="_blank" rel="noopener">' + SOC["yelp"] + 'Yelp</a></li>') if YELP else ""}</ul></div>
       <div><h4>Services</h4><ul><li><a href="/services/residential-painting/">Residential painting</a></li><li><a href="/services/commercial-painting/">Commercial painting</a></li><li><a href="/services/finishes-and-surface-care/">Finishes &amp; surface care</a></li><li><a href="/services/interiors-and-flooring/">Interiors &amp; flooring</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/services/">Services</a></li>{'<li><a href="/projects/">Projects</a></li>' if SHOW_PROJECTS else ""}<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="{BACKOFFICE}" rel="nofollow noopener">Team login</a></li></ul></div>
     </div>
@@ -509,7 +513,7 @@ HOME_SCHEMA = {"@context":"https://schema.org","@graph":[
   {"@type":["HousePainter","LocalBusiness"],"@id":SITE+"/#business","name":"Grand Hill","legalName":"Grand Hill, LLC","url":SITE+"/",
    "logo":SITE+"/assets/logo/grand-hill-logo-primary.svg","image":SITE+OG,
    "description":"Painting, finishes and flooring for residential and commercial projects across Florida.",
-   "slogan":"Precision in every finish.","sameAs":[u for u in (INSTAGRAM, FACEBOOK) if u],"areaServed":{"@type":"State","name":"Florida"},
+   "slogan":"Precision in every finish.","sameAs":[u for u in (INSTAGRAM, FACEBOOK, YELP) if u],**({"telephone":PHONE_TEL} if PHONE else {}),"areaServed":{"@type":"State","name":"Florida"},
    "knowsAbout":["Residential painting","Commercial painting","Exterior painting","Interior painting","Stucco","EIFS","Pressure washing","Protective coatings","Wallcoverings","Flooring"]},
   {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Grand Hill","publisher":{"@id":SITE+"/#business"},"inLanguage":"en-US"}]}
 HOME_HEAD = ('<link rel="preload" as="image" href="/assets/img/hero-home.webp" fetchpriority="high">\n'
@@ -837,9 +841,9 @@ contact_body = f'''<main id="main">
     </ol>
     <h2 class="gh-h4">Direct contact</h2>
     <dl>
-      {('<dt class="gh-label">Phone</dt><dd>' + PHONE + "</dd>") if PHONE else ""}
+      {('<dt class="gh-label">Phone</dt><dd><a class="gh-soc-link" href="tel:' + PHONE_TEL + '">' + SOC["phone"] + PHONE + "</a></dd>") if PHONE else ""}
       <dt class="gh-label">Email</dt><dd><a class="gh-soc-link" href="mailto:{EMAIL}">{SOC["mail"]}{EMAIL}</a></dd>
-      <dt class="gh-label">Follow</dt><dd class="gh-side-social">{('<a class="gh-soc-link" href="' + INSTAGRAM + '" target="_blank" rel="noopener">' + SOC["instagram"] + 'Instagram</a>') if INSTAGRAM else ""}{('<a class="gh-soc-link" href="' + FACEBOOK + '" target="_blank" rel="noopener">' + SOC["facebook"] + 'Facebook</a>') if FACEBOOK else ""}</dd>
+      <dt class="gh-label">Follow</dt><dd class="gh-side-social">{('<a class="gh-soc-link" href="' + INSTAGRAM + '" target="_blank" rel="noopener">' + SOC["instagram"] + 'Instagram</a>') if INSTAGRAM else ""}{('<a class="gh-soc-link" href="' + FACEBOOK + '" target="_blank" rel="noopener">' + SOC["facebook"] + 'Facebook</a>') if FACEBOOK else ""}{('<a class="gh-soc-link" href="' + YELP + '" target="_blank" rel="noopener">' + SOC["yelp"] + 'Yelp</a>') if YELP else ""}</dd>
       <dt class="gh-label">Service area</dt><dd>Florida, commercial and residential</dd>
     </dl>
   </aside>
